@@ -516,30 +516,30 @@ var STAYS = {
 /* 2027: temple -> that day's lodging */
 var STAY_2027 = {
   12:{stay:"sudachi",date:"2027 年 1 月 26 日晚",note:"從藤井寺翻過「遍路ころがし」的山路登上燒山寺，是整段路最硬的一天；下山後在神山町鍋岩的酢橘庵休息。"},
-  13:{stay:"myozai",date:"2027 年 1 月 27 日晚",note:"由燒山寺一路下山往德島市方向，走到第 13 番大日寺，晚上就住在寺旁的名西旅館花。"},
-  14:{hideStay:true,stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
+  13:{startStay:"sudachi",stay:"myozai",date:"2027 年 1 月 27 日晚",note:"由燒山寺一路下山往德島市方向，走到第 13 番大日寺，晚上就住在寺旁的名西旅館花。"},
+  14:{startStay:"myozai",hideStay:true,stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
   15:{hideStay:true,stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
   16:{hideStay:true,stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
   17:{stay:"shinto",date:"2027 年 1 月 28 日晚",note:"走完井戶寺後進德島市區，住新都酒店；隔天是休息日。"},
-  18:{hideStay:true,stay:"tatsue",date:"2027 年 1 月 30 日晚",note:"休息日後重新上路，參拜恩山寺與立江寺，晚上住立江寺宿坊。"},
+  18:{startStay:"shinto",hideStay:true,stay:"tatsue",date:"2027 年 1 月 30 日晚",note:"休息日後重新上路，參拜恩山寺與立江寺，晚上住立江寺宿坊。"},
   19:{stay:"tatsue",date:"2027 年 1 月 30 日晚",note:"參拜立江寺後直接住進寺裡的宿坊，聽晚鐘、吃精進料理。"},
-  20:{stay:"hotaru",date:"2027 年 1 月 31 日晚",note:"往鶴林寺方向走到山腳，晚上住阿南市的民宿ほたるの宿，隔天再上山。"},
-  21:{stay:"koku",date:"2027 年 2 月 1 日晚",note:"登上太龍寺後下山，晚上住那賀町鷲敷的いやし亭心空。"},
-  22:{stay:"panda",date:"2027 年 2 月 2 日晚",note:"走到平等寺，晚上住寺附近的民宿パンダ屋。"},
-  23:{stay:"shiroi",date:"2027 年 2 月 3 日晚（預定中）",note:"抵達德島最後一座札所藥王寺，晚上住日和佐的 Hotel Shiroi Todai（預定中）；隔天去海龜博物館後前往高松機場。"}
+  20:{startStay:"tatsue",stay:"hotaru",date:"2027 年 1 月 31 日晚",note:"往鶴林寺方向走到山腳，晚上住阿南市的民宿ほたるの宿，隔天再上山。"},
+  21:{startStay:"hotaru",stay:"koku",date:"2027 年 2 月 1 日晚",note:"登上太龍寺後下山，晚上住那賀町鷲敷的いやし亭心空。"},
+  22:{startStay:"koku",stay:"panda",date:"2027 年 2 月 2 日晚",note:"走到平等寺，晚上住寺附近的民宿パンダ屋。"},
+  23:{startStay:"panda",stay:"shiroi",date:"2027 年 2 月 3 日晚（預定中）",note:"抵達德島最後一座札所藥王寺，晚上住日和佐的 Hotel Shiroi Todai（預定中）；隔天去海龜博物館後前往高松機場。"}
 };
 var STAY_2026 = {
   1:{hideStay:true,stay:"az",date:"2026 年 2 月 11 日晚",note:"遍路第一天：從第 1 番靈山寺走到第 3 番金泉寺（約 3.7 km），晚上住 HOTEL AZ 徳島板野店。"},
   2:{hideStay:true,stay:"az",date:"2026 年 2 月 11 日晚",note:"遍路第一天：從第 1 番靈山寺走到第 3 番金泉寺（約 3.7 km），晚上住 HOTEL AZ 徳島板野店。"},
   3:{stay:"az",date:"2026 年 2 月 11 日晚",note:"遍路第一天走到第 3 番金泉寺（全日約 3.7 km），晚上住 HOTEL AZ 徳島板野店。"},
-  4:{hideStay:true,stay:"morimoto",date:"2026 年 2 月 12 日晚",note:"從第 3 番走到第 5 番地藏寺，晚上住森本屋 HOTEL MORIMOTOYA。"},
+  4:{startStay:"az",hideStay:true,stay:"morimoto",date:"2026 年 2 月 12 日晚",note:"從第 3 番走到第 5 番地藏寺，晚上住森本屋 HOTEL MORIMOTOYA。"},
   5:{stay:"morimoto",date:"2026 年 2 月 12 日晚",note:"走到第 5 番地藏寺，晚上住森本屋 HOTEL MORIMOTOYA。"},
-  6:{stay:"anraku",date:"2026 年 2 月 13 日晚",note:"從第 5 番走到第 6 番安樂寺（約 4.9 km），晚上住溫泉山安樂寺宿坊，含早晚餐。"},
-  7:{hideStay:true,stay:"access",date:"2026 年 2 月 14 日晚",note:"從第 6 番走到第 8 番熊谷寺（約 5.2 km），晚上住 Business Hotel Access Awa。"},
+  6:{startStay:"morimoto",stay:"anraku",date:"2026 年 2 月 13 日晚",note:"從第 5 番走到第 6 番安樂寺（約 4.9 km），晚上住溫泉山安樂寺宿坊，含早晚餐。"},
+  7:{startStay:"anraku",hideStay:true,stay:"access",date:"2026 年 2 月 14 日晚",note:"從第 6 番走到第 8 番熊谷寺（約 5.2 km），晚上住 Business Hotel Access Awa。"},
   8:{stay:"access",date:"2026 年 2 月 14 日晚",note:"走到第 8 番熊谷寺（全日約 5.2 km），晚上住 Business Hotel Access Awa。"},
-  9:{hideStay:true,stay:"yahata",date:"2026 年 2 月 15 日晚",note:"從第 8 番走到第 10 番切幡寺（約 6.6 km），晚上住八幡旅館。"},
+  9:{startStay:"access",hideStay:true,stay:"yahata",date:"2026 年 2 月 15 日晚",note:"從第 8 番走到第 10 番切幡寺（約 6.6 km），晚上住八幡旅館。"},
   10:{stay:"yahata",date:"2026 年 2 月 15 日晚",note:"走到第 10 番切幡寺（全日約 6.6 km），晚上住八幡旅館。"},
-  11:{stay:"granvirio",noRouteStay:true,date:"2026 年 2 月 16 日晚",note:"從第 10 番走到第 11 番藤井寺（約 10 km），完成 2026 年段落；之後走到西麻植下埔線搭車到德島市（藍色虛線），晚上住 Tokushima Grandvrio Hotel。"}
+  11:{startStay:"yahata",stay:"granvirio",noRouteStay:true,date:"2026 年 2 月 16 日晚",note:"從第 10 番走到第 11 番藤井寺（約 10 km），完成 2026 年段落；之後走到西麻植下埔線搭車到德島市（藍色虛線），晚上住 Tokushima Grandvrio Hotel。"}
 };
 var TIMELINE = {
   2026:[
@@ -682,7 +682,8 @@ function selectTemple(n){
       templePlace(1), null);
   } else {
     var prev=TEMPLES[n-1];
-    places=[templePlace(n-1), templePlace(n)];
+    var _ss=(year===2027?STAY_2027[n]:STAY_2026[n]);
+    places=_ss&&_ss.startStay?[stayPlace(_ss.startStay),templePlace(n)]:[templePlace(n-1), templePlace(n)];
     chips.push("步行距離計算中…");
     var _si=year===2027?STAY_2027[n]:STAY_2026[n]; if(_si&&_si.noRouteStay) chips.push("搭公車約 27 km 到住宿");
     var stayInfo = year===2027 ? STAY_2027[n] : STAY_2026[n];
@@ -690,7 +691,7 @@ function selectTemple(n){
       var info=stayInfo, s=STAYS[info.stay]; currentStayKey=info.stay; hideStayBox=!!info.hideStay;
       if(!info.hideStay && !info.noRouteStay) places.push(stayPlace(info.stay));
       carRoute=info.noRouteStay?[{lat:34.051667,lng:134.3485,label:"第11番"},{lat:s.lat,lng:s.lng,label:"宿"}]:null;
-      setDetail("第 "+(n-1)+" 番 "+prev.tc+" <span class='arrow'>→</span> 第 "+n+" 番 "+t.tc,
+      setDetail((info.startStay?STAYS[info.startStay].name:"第 "+(n-1)+" 番 "+prev.tc)+" <span class='arrow'>→</span> 第 "+n+" 番 "+t.tc,
         chips, s.name+"（"+s.area+"）", info.date, info.note,
         templePlace(n), {lat:prev.lat,lng:prev.lng});
     } else {
