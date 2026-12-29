@@ -753,8 +753,16 @@ buildYear(2027);
       if(d>0&&t>d-2){ player.seekTo(0,true); player.playVideo(); if(wantSound){player.unMute();player.setVolume(100);} }
     }
   },1000);
+  var muted=false;
+  document.getElementById("mute-btn").addEventListener("click",function(ev){
+    ev.stopPropagation();
+    muted=!muted;
+    this.textContent=muted?"✕":"♪";
+    this.setAttribute("aria-label",muted?"取消靜音":"音樂靜音");
+    if(player){ if(muted){player.mute();}else{wantSound=true;player.unMute();player.setVolume(100);player.playVideo();} }
+  });
   ["pointerdown","touchstart","keydown"].forEach(function(ev){
-    window.addEventListener(ev,unmute,{passive:true});
+    window.addEventListener(ev,function(e){ if(e.target&&e.target.id==="mute-btn")return; if(!muted)unmute(); },{passive:true});
   });
 })();
 
@@ -789,5 +797,6 @@ buildYear(2027);
   })();
 })();
 </script>
+<button id="mute-btn" aria-label="音樂靜音" style="position:fixed;right:16px;bottom:16px;z-index:999;width:44px;height:44px;border-radius:50%;border:1px solid rgba(227,180,92,.7);background:rgba(16,24,48,.85);color:#e3b45c;font-size:20px;cursor:pointer">♪</button>
 </body>
 </html>
