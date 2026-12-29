@@ -184,7 +184,7 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
         <p style="margin:8px 0 0"><a id="temple-link" href="#" target="_blank" rel="noopener" style="color:var(--gold);display:none">寺廟官網（四國八十八ヶ所靈場會）↗</a></p>
         <p class="detail-note" id="detail-note"></p>
         <div class="stay-box" id="stay-box">
-          <p class="stay-label">當晚住宿</p>
+          <p class="stay-label" id="stay-label">當晚住宿</p>
           <div class="stay-name" id="stay-name"></div>
           <div class="stay-date" id="stay-date"></div>
           <p style="margin:8px 0 0"><a id="stay-link" href="#" target="_blank" rel="noopener" style="color:var(--gold);display:none">住宿官網 ↗</a></p>
@@ -652,7 +652,7 @@ function setDetail(routeHtml, chips, stayName, stayDate, note, dirDest, dirOrigi
   document.getElementById("stay-box").style.display=hideStayBox?"none":"block"; var sl=$("stay-link"); if(currentStayKey&&STAY_LINKS[currentStayKey]){sl.href=STAY_LINKS[currentStayKey];sl.style.display="inline";}else{sl.style.display="none";}
   $("detail-route").innerHTML=routeHtml;
   $("detail-meta").innerHTML=chips.map(function(c){return '<span class="chip"'+(c.indexOf("步行距離")===0?' id="walk-dist"':"")+'>'+c+"</span>";}).join("");
-  $("stay-name").textContent=stayName;
+  document.getElementById("stay-label").textContent=stayDate.indexOf("前一晚")>=0?"前一晚住宿":"當晚住宿"; $("stay-name").textContent=stayName;
   $("stay-date").textContent=stayDate;
   $("detail-note").textContent=note;
 }
