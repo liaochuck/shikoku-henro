@@ -666,10 +666,11 @@ function selectTemple(n){
   });
   var t=TEMPLES[n], places=[], chips=["第 "+n+" 番", t.area];
   if(n===1){
-    var info1=STAY_2026[1], s1=STAYS[info1.stay]; currentStayKey=info1.stay; hideStayBox=!!info1.hideStay;
-    places=[templePlace(1)];
-    setDetail("第 1 番 "+t.tc+"<span class='arrow'> ・ 起點</span>", chips.concat(["2026 年 2 月 11 日"]),
-      s1.name+"（"+s1.area+"）", info1.date, info1.note,
+    var s1=STAYS.naruto; currentStayKey="naruto"; hideStayBox=false; carRoute=null;
+    places=[stayPlace("naruto"), templePlace(1)];
+    chips.push("步行距離計算中…");
+    setDetail("前一晚住宿 <span class='arrow'>→</span> 第 1 番 "+t.tc+"<span class='arrow'> ・ 起點</span>", chips.concat(["2026 年 2 月 11 日出發"]),
+      s1.name+"（"+s1.area+"）", "2026 年 2 月 10 日晚（前一晚）", "遍路前一晚住在鳴門市的ゲストハウス鳴門おへんろ，隔天走到第 1 番靈山寺正式出發，當天一路走到第 3 番金泉寺，晚上住 HOTEL AZ 徳島板野店。",
       templePlace(1), null);
   } else {
     var prev=TEMPLES[n-1];
