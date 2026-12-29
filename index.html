@@ -665,7 +665,6 @@ function buildYear(y){
   $("btn-2027").setAttribute("aria-pressed",String(y===2027));
   var range = y===2026 ? [1,11] : [12,23];
   $("temple-heading").textContent = y+" 年的寺廟";
-    : "2026 年從第 1 番走到第 11 番。點一座寺廟，看前一座寺走到這裡的示意路線。";
   var grid=$("temple-grid"); grid.innerHTML="";
   for(var n=range[0]; n<=range[1]; n++){
     (function(n){
