@@ -146,9 +146,9 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
         <button id="btn-2026" aria-pressed="false">2026<small>第 1 番 → 第 11 番</small></button>
         <button id="btn-2027" aria-pressed="true">2027<small>第 11 番 → 第 23 番</small></button>
       </div>
-      <iframe id="yt" title="鬼滅之刃《竈門炭治郎のうた》音樂盒版" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0" src="https://www.youtube-nocookie.com/embed/tD2ii--P7gY?autoplay=1&mute=1&loop=1&playlist=tD2ii--P7gY&start=0&end=379&rel=0&enablejsapi=1"></iframe></div>
+      <div id="yt" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden"></div></div>
         </div>
-        <iframe id="yt" title="鬼滅之刃《竈門炭治郎のうた》音樂盒版官方音樂影片" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div id="yt" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden"></div>
       </div>
     </div>
   </header>
@@ -688,18 +688,27 @@ $("btn-2026").addEventListener("click",function(){buildYear(2026);});
 $("btn-2027").addEventListener("click",function(){buildYear(2027);});
 buildYear(2027);
 
-/* ---------- music: autoplay muted, unmute on first interaction ---------- */
+/* ---------- music: Kamado Tanjiro no Uta, background loop ---------- */
 (function(){
-  var frame=$("yt"), done=false;
+  var player=null, wantSound=false;
+  var tag=document.createElement("script");
+  tag.src="https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+  window.onYouTubeIframeAPIReady=function(){
+    player=new YT.Player("yt",{
+      width:"1",height:"1",videoId:"tD2ii--P7gY",
+      playerVars:{autoplay:1,mute:1,loop:1,playlist:"tD2ii--P7gY",start:0,end:379,rel:0,playsinline:1},
+      events:{
+        onReady:function(e){ e.target.mute(); e.target.playVideo(); if(wantSound){e.target.unMute();e.target.setVolume(100);} },
+        onStateChange:function(e){ if(e.data===YT.PlayerState.ENDED){ e.target.seekTo(0); e.target.playVideo(); } }
+      }
+    });
+  };
   function unmute(){
-    if(done) return; done=true;
-    try{
-      frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"unMute",args:[]}),"*");
-      frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"setVolume",args:[100]}),"*");
-      frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),"*");
-    }catch(e){}
+    wantSound=true;
+    if(player && player.unMute){ player.unMute(); player.setVolume(100); player.playVideo(); }
   }
-  ["pointerdown","touchstart","keydown","scroll"].forEach(function(ev){
+  ["pointerdown","touchstart","keydown"].forEach(function(ev){
     window.addEventListener(ev,unmute,{passive:true});
   });
 })();
