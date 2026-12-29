@@ -754,6 +754,7 @@ buildYear(2027);
     }
   },1000);
   var muted=false;
+  document.addEventListener("DOMContentLoaded",function(){
   document.getElementById("song-btn").addEventListener("click",function(ev){
     ev.stopPropagation();
     var m=document.getElementById("song-menu");
@@ -774,6 +775,7 @@ buildYear(2027);
     this.textContent=muted?"✕":"♪";
     this.setAttribute("aria-label",muted?"取消靜音":"音樂靜音");
     if(player){ if(muted){player.mute();}else{wantSound=true;player.unMute();player.setVolume(100);player.playVideo();} }
+  });
   });
   ["pointerdown","touchstart","keydown"].forEach(function(ev){
     window.addEventListener(ev,function(e){ if(e.target&&(e.target.id==="mute-btn"||e.target.id==="song-btn"||e.target.classList.contains("song-btn")))return; if(!muted)unmute(); },{passive:true});
