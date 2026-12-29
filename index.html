@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{
   --ink:#f4efe4; --ink-dim:#cfd6e4; --gold:#e3b45c; --gold-2:#f0cd8a;
@@ -200,7 +200,7 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
   </footer>
 </div>
 
-<script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 var MapHelpers = (() => {
   var __defProp = Object.defineProperty;
@@ -559,32 +559,27 @@ function showFallback(){
   $("map-fallback").style.display="block";
   $("map-note").style.display="none";
 }
+var leafletMap=null, leafletLayer=null;
 function renderMap(places, fallbackSrc){
-  if(fallbackSrc) $("fallback-img").src=fallbackSrc;
-  if(mapFailed) return;
-  if(mapHandle && mapHandle.destroy){ try{mapHandle.destroy();}catch(e){} mapHandle=null; }
-  $("map").innerHTML="";
-  var coords=places.map(function(p){return [p.lng,p.lat];});
-  var overlays = coords.length>1 ? [{
-    id:"route",
-    data:{type:"Feature",geometry:{type:"LineString",coordinates:coords},properties:{}},
-    layers:[
-      {id:"route-glow",type:"line",source:"route",paint:{"line-color":"#c8452c","line-width":9,"line-opacity":0.25,"line-dasharray":[1.6,1.2]}},
-      {id:"route-line",type:"line",source:"route",paint:{"line-color":"#a83a24","line-width":3.5,"line-dasharray":[1.6,1.2]}}
-    ]
-  }] : [];
   try{
-    mapHandle = MapHelpers.mountMap($("map"),{
-      places:places,
-      baseStyle:"light",
-      overlays:overlays,
-      marker:function(place,index,selected){
-        var text = place.kind==="stay" ? "宿" : ("第"+place.no+"番");
-        return '<div class="pin'+(place.kind==="stay"?" pin--stay":"")+(selected?" pin--on":"")+'">'+text+"</div>";
-      },
-      onSelectPlace:function(){}
-    }, showFallback);
-    if(!mapHandle) showFallback();
+    if(!leafletMap){
+      leafletMap=L.map("map",{scrollWheelZoom:false});
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"&copy; OpenStreetMap"}).addTo(leafletMap);
+    }
+    if(leafletLayer) leafletLayer.remove();
+    leafletLayer=L.layerGroup().addTo(leafletMap);
+    var latlngs=places.map(function(p){return [p.lat,p.lng];});
+    if(latlngs.length>1){
+      L.polyline(latlngs,{color:"#a83a24",weight:3.5,dashArray:"6 6"}).addTo(leafletLayer);
+    }
+    places.forEach(function(p,i){
+      var text=p.kind==="stay"?"宿":("第"+p.no+"番");
+      var icon=L.divIcon({className:"",html:'<div class="pin'+(p.kind==="stay"?" pin--stay":"")+(i===places.length-1||p.kind!=="stay"?" pin--on":"")+'">'+text+"</div>",iconSize:null});
+      L.marker([p.lat,p.lng],{icon:icon}).addTo(leafletLayer).bindTooltip(p.label);
+    });
+    if(latlngs.length>1) leafletMap.fitBounds(latlngs,{padding:[40,40]});
+    else leafletMap.setView(latlngs[0],13);
+    setTimeout(function(){leafletMap.invalidateSize();},100);
   }catch(e){ showFallback(); }
 }
 
@@ -597,7 +592,7 @@ function setDetail(routeHtml, chips, stayName, stayDate, note, dirDest, dirOrigi
   $("stay-date").textContent=stayDate;
   $("detail-note").textContent=note;
   var url=null;
-  try{ url=MapHelpers.mapsDirectionsUrl(dirDest,{origin:dirOrigin,travelmode:"walking"}); }catch(e){}
+  url="https://www.google.com/maps/dir/?api=1&destination="+dirDest.lat+","+dirDest.lng+(dirOrigin?("&origin="+dirOrigin.lat+","+dirOrigin.lng):"")+"&travelmode=walking";
   var link=$("dir-link");
   if(url){ link.href=url; link.style.display="inline-flex"; } else { link.style.display="none"; }
 }
