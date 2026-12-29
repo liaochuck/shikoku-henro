@@ -146,9 +146,9 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
         <button id="btn-2026" aria-pressed="false">2026<small>第 1 番 → 第 11 番</small></button>
         <button id="btn-2027" aria-pressed="true">2027<small>第 11 番 → 第 23 番</small></button>
       </div>
-      <div id="yt" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden"></div></div>
+      <div id="yt" style="position:fixed;left:-9999px;top:0;width:200px;height:113px;pointer-events:none"></div></div>
         </div>
-        <div id="yt" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden"></div>
+        <div id="yt" style="position:fixed;left:-9999px;top:0;width:200px;height:113px;pointer-events:none"></div>
       </div>
     </div>
   </header>
@@ -696,8 +696,8 @@ buildYear(2027);
   document.head.appendChild(tag);
   window.onYouTubeIframeAPIReady=function(){
     player=new YT.Player("yt",{
-      width:"1",height:"1",videoId:"tD2ii--P7gY",
-      playerVars:{autoplay:1,mute:1,loop:1,playlist:"tD2ii--P7gY",start:0,end:379,rel:0,playsinline:1},
+      width:"200",height:"113",videoId:"bq7caidfUts",
+      playerVars:{autoplay:1,mute:1,loop:1,playlist:"bq7caidfUts",start:0,rel:0,playsinline:1},
       events:{
         onReady:function(e){ e.target.mute(); e.target.playVideo(); if(wantSound){e.target.unMute();e.target.setVolume(100);} },
         onStateChange:function(e){ if(e.data===YT.PlayerState.ENDED){ e.target.seekTo(0); e.target.playVideo(); } }
