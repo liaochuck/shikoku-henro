@@ -178,7 +178,7 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
         <p class="detail-note" id="temple-intro"></p>
         <p style="margin:8px 0 0"><a id="temple-link" href="#" target="_blank" rel="noopener" style="color:var(--gold);display:none">寺廟官網（四國八十八ヶ所靈場會）↗</a></p>
         <p class="detail-note" id="detail-note"></p>
-        <div class="stay-box">
+        <div class="stay-box" id="stay-box">
           <p class="stay-label">當晚住宿</p>
           <div class="stay-name" id="stay-name"></div>
           <div class="stay-date" id="stay-date"></div>
@@ -512,11 +512,11 @@ var STAYS = {
 var STAY_2027 = {
   12:{stay:"sudachi",date:"2027 年 1 月 26 日晚",note:"從藤井寺翻過「遍路ころがし」的山路登上燒山寺，是整段路最硬的一天；下山後在神山町鍋岩的酢橘庵休息。"},
   13:{stay:"myozai",date:"2027 年 1 月 27 日晚",note:"由燒山寺一路下山往德島市方向，走到第 13 番大日寺，晚上就住在寺旁的名西旅館花。"},
-  14:{stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
-  15:{stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
-  16:{stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
+  14:{hideStay:true,stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
+  15:{hideStay:true,stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
+  16:{hideStay:true,stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
   17:{stay:"shinto",date:"2027 年 1 月 28 日晚",note:"走完井戶寺後進德島市區，住新都酒店；隔天是休息日。"},
-  18:{stay:"tatsue",date:"2027 年 1 月 30 日晚",note:"休息日後重新上路，參拜恩山寺與立江寺，晚上住立江寺宿坊。"},
+  18:{hideStay:true,stay:"tatsue",date:"2027 年 1 月 30 日晚",note:"休息日後重新上路，參拜恩山寺與立江寺，晚上住立江寺宿坊。"},
   19:{stay:"tatsue",date:"2027 年 1 月 30 日晚",note:"參拜立江寺後直接住進寺裡的宿坊，聽晚鐘、吃精進料理。"},
   20:{stay:"hotaru",date:"2027 年 1 月 31 日晚",note:"往鶴林寺方向走到山腳，晚上住阿南市的民宿ほたるの宿，隔天再上山。"},
   21:{stay:"koku",date:"2027 年 2 月 1 日晚",note:"登上太龍寺後下山，晚上住那賀町鷲敷的いやし亭心空。"},
@@ -524,15 +524,15 @@ var STAY_2027 = {
   23:{stay:"shiroi",date:"2027 年 2 月 3 日晚（預定中）",note:"抵達德島最後一座札所藥王寺，晚上住日和佐的 Hotel Shiroi Todai（預定中）；隔天去海龜博物館後前往高松機場。"}
 };
 var STAY_2026 = {
-  1:{stay:"az",date:"2026 年 2 月 11 日晚",note:"遍路第一天：從第 1 番靈山寺走到第 3 番金泉寺（約 3.7 km），晚上住 HOTEL AZ 徳島板野店。"},
-  2:{stay:"az",date:"2026 年 2 月 11 日晚",note:"遍路第一天：從第 1 番靈山寺走到第 3 番金泉寺（約 3.7 km），晚上住 HOTEL AZ 徳島板野店。"},
+  1:{hideStay:true,stay:"az",date:"2026 年 2 月 11 日晚",note:"遍路第一天：從第 1 番靈山寺走到第 3 番金泉寺（約 3.7 km），晚上住 HOTEL AZ 徳島板野店。"},
+  2:{hideStay:true,stay:"az",date:"2026 年 2 月 11 日晚",note:"遍路第一天：從第 1 番靈山寺走到第 3 番金泉寺（約 3.7 km），晚上住 HOTEL AZ 徳島板野店。"},
   3:{stay:"az",date:"2026 年 2 月 11 日晚",note:"遍路第一天走到第 3 番金泉寺（全日約 3.7 km），晚上住 HOTEL AZ 徳島板野店。"},
-  4:{stay:"morimoto",date:"2026 年 2 月 12 日晚",note:"從第 3 番走到第 5 番地藏寺，晚上住森本屋 HOTEL MORIMOTOYA。"},
+  4:{hideStay:true,stay:"morimoto",date:"2026 年 2 月 12 日晚",note:"從第 3 番走到第 5 番地藏寺，晚上住森本屋 HOTEL MORIMOTOYA。"},
   5:{stay:"morimoto",date:"2026 年 2 月 12 日晚",note:"走到第 5 番地藏寺，晚上住森本屋 HOTEL MORIMOTOYA。"},
   6:{stay:"anraku",date:"2026 年 2 月 13 日晚",note:"從第 5 番走到第 6 番安樂寺（約 4.9 km），晚上住溫泉山安樂寺宿坊，含早晚餐。"},
-  7:{stay:"access",date:"2026 年 2 月 14 日晚",note:"從第 6 番走到第 8 番熊谷寺（約 5.2 km），晚上住 Business Hotel Access Awa。"},
+  7:{hideStay:true,stay:"access",date:"2026 年 2 月 14 日晚",note:"從第 6 番走到第 8 番熊谷寺（約 5.2 km），晚上住 Business Hotel Access Awa。"},
   8:{stay:"access",date:"2026 年 2 月 14 日晚",note:"走到第 8 番熊谷寺（全日約 5.2 km），晚上住 Business Hotel Access Awa。"},
-  9:{stay:"yahata",date:"2026 年 2 月 15 日晚",note:"從第 8 番走到第 10 番切幡寺（約 6.6 km），晚上住八幡旅館。"},
+  9:{hideStay:true,stay:"yahata",date:"2026 年 2 月 15 日晚",note:"從第 8 番走到第 10 番切幡寺（約 6.6 km），晚上住八幡旅館。"},
   10:{stay:"yahata",date:"2026 年 2 月 15 日晚",note:"走到第 10 番切幡寺（全日約 6.6 km），晚上住八幡旅館。"},
   11:{stay:"granvirio",date:"2026 年 2 月 16 日晚",note:"從第 10 番走到第 11 番藤井寺（約 10 km），完成 2026 年段落，晚上住 Tokushima Grandvrio Hotel。"}
 };
@@ -628,9 +628,9 @@ function renderMap(places, fallbackSrc){
 
 /* ---------- selection ---------- */
 var year=2027, selectedTemple=12;
-var currentStayKey=null;
+var currentStayKey=null, hideStayBox=false;
 function setDetail(routeHtml, chips, stayName, stayDate, note, dirDest, dirOrigin){
-  var sl=$("stay-link"); if(currentStayKey&&STAY_LINKS[currentStayKey]){sl.href=STAY_LINKS[currentStayKey];sl.style.display="inline";}else{sl.style.display="none";}
+  document.getElementById("stay-box").style.display=hideStayBox?"none":"block"; var sl=$("stay-link"); if(currentStayKey&&STAY_LINKS[currentStayKey]){sl.href=STAY_LINKS[currentStayKey];sl.style.display="inline";}else{sl.style.display="none";}
   $("detail-route").innerHTML=routeHtml;
   $("detail-meta").innerHTML=chips.map(function(c){return '<span class="chip">'+c+"</span>";}).join("");
   $("stay-name").textContent=stayName;
@@ -647,8 +647,8 @@ function selectTemple(n){
   });
   var t=TEMPLES[n], places=[], chips=["第 "+n+" 番", t.area];
   if(n===1){
-    var info1=STAY_2026[1], s1=STAYS[info1.stay]; currentStayKey=info1.stay;
-    places=[templePlace(1), stayPlace(info1.stay)];
+    var info1=STAY_2026[1], s1=STAYS[info1.stay]; currentStayKey=info1.stay; hideStayBox=!!info1.hideStay;
+    places=[templePlace(1)];
     setDetail("第 1 番 "+t.tc+"<span class='arrow'> ・ 起點</span>", chips.concat(["2026 年 2 月 11 日"]),
       s1.name+"（"+s1.area+"）", info1.date, info1.note,
       templePlace(1), null);
@@ -658,20 +658,20 @@ function selectTemple(n){
     chips.push("直線約 "+distKm(prev,t).toFixed(1)+" km");
     var stayInfo = year===2027 ? STAY_2027[n] : STAY_2026[n];
     if(stayInfo){
-      var info=stayInfo, s=STAYS[info.stay]; currentStayKey=info.stay;
-      if(!(s.lat===t.lat && s.lng===t.lng)) places.push(stayPlace(info.stay));
+      var info=stayInfo, s=STAYS[info.stay]; currentStayKey=info.stay; hideStayBox=!!info.hideStay;
+      if(!info.hideStay && !(s.lat===t.lat && s.lng===t.lng)) places.push(stayPlace(info.stay));
       setDetail("第 "+(n-1)+" 番 "+prev.tc+" <span class='arrow'>→</span> 第 "+n+" 番 "+t.tc,
         chips, s.name+"（"+s.area+"）", info.date, info.note,
         templePlace(n), {lat:prev.lat,lng:prev.lng});
     } else {
-      currentStayKey=null; setDetail("第 "+(n-1)+" 番 "+prev.tc+" <span class='arrow'>→</span> 第 "+n+" 番 "+t.tc,
+      currentStayKey=null; hideStayBox=true; setDetail("第 "+(n-1)+" 番 "+prev.tc+" <span class='arrow'>→</span> 第 "+n+" 番 "+t.tc,
         chips, "見下方每日行程","", "",
         templePlace(n), {lat:prev.lat,lng:prev.lng});
     }
   }
   renderMap(places,"assets/map-t"+n+".jpg");
 }
-function selectStay(key, dateText){ currentStayKey=key;
+function selectStay(key, dateText){ currentStayKey=key; hideStayBox=false;
   $("temple-intro").textContent=""; $("temple-photo").style.display="none"; $("temple-link").style.display="none";
   var s=STAYS[key];
   document.querySelectorAll(".temple-btn").forEach(function(b){b.setAttribute("aria-pressed","false");});
