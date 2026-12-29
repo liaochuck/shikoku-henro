@@ -754,6 +754,20 @@ buildYear(2027);
     }
   },1000);
   var muted=false;
+  document.getElementById("song-btn").addEventListener("click",function(ev){
+    ev.stopPropagation();
+    var m=document.getElementById("song-menu");
+    m.style.display=(m.style.display==="flex")?"none":"flex";
+  });
+  document.querySelectorAll(".song-btn").forEach(function(b){
+    b.addEventListener("click",function(ev){
+      ev.stopPropagation();
+      document.getElementById("song-menu").style.display="none";
+      muted=false; wantSound=true;
+      document.getElementById("mute-btn").textContent="♪";
+      if(player&&player.loadVideoById){ player.loadVideoById(b.dataset.vid); player.unMute(); player.setVolume(100); }
+    });
+  });
   document.getElementById("mute-btn").addEventListener("click",function(ev){
     ev.stopPropagation();
     muted=!muted;
@@ -762,7 +776,7 @@ buildYear(2027);
     if(player){ if(muted){player.mute();}else{wantSound=true;player.unMute();player.setVolume(100);player.playVideo();} }
   });
   ["pointerdown","touchstart","keydown"].forEach(function(ev){
-    window.addEventListener(ev,function(e){ if(e.target&&e.target.id==="mute-btn")return; if(!muted)unmute(); },{passive:true});
+    window.addEventListener(ev,function(e){ if(e.target&&(e.target.id==="mute-btn"||e.target.id==="song-btn"||e.target.classList.contains("song-btn")))return; if(!muted)unmute(); },{passive:true});
   });
 })();
 
@@ -797,6 +811,15 @@ buildYear(2027);
   })();
 })();
 </script>
-<button id="mute-btn" aria-label="音樂靜音" style="position:fixed;right:16px;bottom:16px;z-index:999;width:44px;height:44px;border-radius:50%;border:1px solid rgba(227,180,92,.7);background:rgba(16,24,48,.85);color:#e3b45c;font-size:20px;cursor:pointer">♪</button>
+<div id="music-ui" style="position:fixed;right:16px;bottom:16px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+<div id="song-menu" style="display:none;flex-direction:column;gap:6px;background:rgba(16,24,48,.92);border:1px solid rgba(227,180,92,.7);border-radius:12px;padding:10px">
+<button class="song-btn" data-vid="QnkqCv0dZTk" style="background:none;border:none;color:#f3e9d2;font-size:14px;cursor:pointer;text-align:left;padding:4px 6px">炭治郎之歌（Akano 版）</button>
+<button class="song-btn" data-vid="bq7caidfUts" style="background:none;border:none;color:#f3e9d2;font-size:14px;cursor:pointer;text-align:left;padding:4px 6px">炭治郎之歌（原唱版）</button>
+<button class="song-btn" data-vid="k7DPNiC6nfs" style="background:none;border:none;color:#f3e9d2;font-size:14px;cursor:pointer;text-align:left;padding:4px 6px">金剛經梵音療癒音樂</button>
+</div>
+<div style="display:flex;gap:8px">
+<button id="song-btn" aria-label="選歌" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(227,180,92,.7);background:rgba(16,24,48,.85);color:#e3b45c;font-size:18px;cursor:pointer">☰</button>
+<button id="mute-btn" aria-label="音樂靜音" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(227,180,92,.7);background:rgba(16,24,48,.85);color:#e3b45c;font-size:20px;cursor:pointer">♪</button>
+</div></div>
 </body>
 </html>
