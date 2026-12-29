@@ -539,7 +539,7 @@ var STAY_2026 = {
   8:{stay:"access",date:"2026 年 2 月 14 日晚",note:"走到第 8 番熊谷寺（全日約 5.2 km），晚上住 Business Hotel Access Awa。"},
   9:{hideStay:true,stay:"yahata",date:"2026 年 2 月 15 日晚",note:"從第 8 番走到第 10 番切幡寺（約 6.6 km），晚上住八幡旅館。"},
   10:{stay:"yahata",date:"2026 年 2 月 15 日晚",note:"走到第 10 番切幡寺（全日約 6.6 km），晚上住八幡旅館。"},
-  11:{stay:"granvirio",noRouteStay:true,date:"2026 年 2 月 16 日晚",note:"從第 10 番走到第 11 番藤井寺（約 10 km），完成 2026 年段落；之後走回大路搭公車到德島市，晚上住 Tokushima Grandvrio Hotel。"}
+  11:{stay:"granvirio",noRouteStay:true,date:"2026 年 2 月 16 日晚",note:"從第 10 番走到第 11 番藤井寺（約 10 km），完成 2026 年段落；之後走到西麻植下埔線搭車到德島市（藍色虛線），晚上住 Tokushima Grandvrio Hotel。"}
 };
 var TIMELINE = {
   2026:[
@@ -592,7 +592,7 @@ function showFallback(){
   $("map-fallback").style.display="block";
   $("map-note").style.display="none";
 }
-var leafletMap=null, leafletLayer=null;
+var leafletMap=null, leafletLayer=null, carRoute=null;
 function renderMap(places, fallbackSrc){
   try{
     if(!leafletMap){
@@ -619,6 +619,20 @@ function renderMap(places, fallbackSrc){
             if(wd&&d.routes[0].distance) wd.textContent="步行約 "+(d.routes[0].distance/1000).toFixed(1)+" km";
           }
         }).catch(function(){});
+      if(carRoute){
+        var cr=carRoute, cs=cr.map(function(p){return p.lng+","+p.lat;}).join(";");
+        fetch("https://routing.openstreetmap.de/routed-car/route/v1/driving/"+cs+"?overview=full&geometries=geojson")
+          .then(function(r){return r.json();})
+          .then(function(d){
+            if(layerRef!==leafletLayer) return;
+            if(d.routes&&d.routes[0]){
+              var cc=d.routes[0].geometry.coordinates.map(function(c){return [c[1],c[0]];});
+              L.polyline(cc,{color:"#2563eb",weight:4,dashArray:"2 6"}).addTo(leafletLayer);
+              cr.forEach(function(p){ L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:'<div class="pin stay">'+p.label+'</div>',iconSize:null})}).addTo(leafletLayer); });
+              leafletMap.fitBounds(cc.concat(latlngs),{padding:[30,30]});
+            }
+          }).catch(function(){});
+      }
     }
     places.forEach(function(p,i){
       var text=p.kind==="stay"?"宿":("第"+p.no+"番");
@@ -666,6 +680,7 @@ function selectTemple(n){
     if(stayInfo){
       var info=stayInfo, s=STAYS[info.stay]; currentStayKey=info.stay; hideStayBox=!!info.hideStay;
       if(!info.hideStay && !info.noRouteStay && !(s.lat===t.lat && s.lng===t.lng)) places.push(stayPlace(info.stay));
+      carRoute=info.noRouteStay?[{lat:34.051667,lng:134.3485,label:"第11番"},{lat:s.lat,lng:s.lng,label:"宿"}]:null;
       setDetail("第 "+(n-1)+" 番 "+prev.tc+" <span class='arrow'>→</span> 第 "+n+" 番 "+t.tc,
         chips, s.name+"（"+s.area+"）", info.date, info.note,
         templePlace(n), {lat:prev.lat,lng:prev.lng});
