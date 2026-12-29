@@ -665,7 +665,14 @@ function selectTemple(n){
     b.setAttribute("aria-pressed", String(Number(b.dataset.no)===n));
   });
   var t=TEMPLES[n], places=[], chips=["第 "+n+" 番", t.area];
-  if(n===1){
+  if(n===11&&year===2027){
+    var sy=STAYS.yoshino; currentStayKey="yoshino"; hideStayBox=false; carRoute=null;
+    places=[stayPlace("yoshino"), templePlace(11)];
+    chips.push("步行距離計算中…");
+    setDetail("前一晚住宿 <span class='arrow'>→</span> 第 11 番 "+t.tc+"<span class='arrow'> ・ 2027 起點</span>", chips.concat(["2027 年 1 月 26 日出發"]),
+      sy.name+"（"+sy.area+"）", "2027 年 1 月 25 日晚（前一晚）", "1 月 25 日抵達高松機場後住旅館吉野，隔天清早到第 11 番藤井寺，翻過燒山寺的山路，晚上住酢橘庵。",
+      templePlace(11), null);
+  } else if(n===1){
     var s1=STAYS.naruto; currentStayKey="naruto"; hideStayBox=false; carRoute=null;
     places=[stayPlace("naruto"), templePlace(1)];
     chips.push("步行距離計算中…");
@@ -708,7 +715,7 @@ function buildYear(y){
   year=y;
   $("btn-2026").setAttribute("aria-pressed",String(y===2026));
   $("btn-2027").setAttribute("aria-pressed",String(y===2027));
-  var range = y===2026 ? [1,11] : [12,23];
+  var range = y===2026 ? [1,11] : [11,23];
   $("temple-heading").textContent = y+" 年的寺廟";
   var grid=$("temple-grid"); grid.innerHTML="";
   for(var n=range[0]; n<=range[1]; n++){
@@ -741,7 +748,7 @@ function buildYear(y){
     }
     tl.appendChild(li);
   });
-  selectTemple(y===2027?12:1);
+  selectTemple(y===2027?11:1);
 }
 $("btn-2026").addEventListener("click",function(){buildYear(2026);});
 $("btn-2027").addEventListener("click",function(){buildYear(2027);});
