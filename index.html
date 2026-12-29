@@ -534,7 +534,7 @@ var STAY_2026 = {
   8:{stay:"access",date:"2026 年 2 月 14 日晚",note:"走到第 8 番熊谷寺（全日約 5.2 km），晚上住 Business Hotel Access Awa。"},
   9:{hideStay:true,stay:"yahata",date:"2026 年 2 月 15 日晚",note:"從第 8 番走到第 10 番切幡寺（約 6.6 km），晚上住八幡旅館。"},
   10:{stay:"yahata",date:"2026 年 2 月 15 日晚",note:"走到第 10 番切幡寺（全日約 6.6 km），晚上住八幡旅館。"},
-  11:{stay:"granvirio",date:"2026 年 2 月 16 日晚",note:"從第 10 番走到第 11 番藤井寺（約 10 km），完成 2026 年段落，晚上住 Tokushima Grandvrio Hotel。"}
+  11:{stay:"granvirio",noRouteStay:true,date:"2026 年 2 月 16 日晚",note:"從第 10 番走到第 11 番藤井寺（約 10 km），完成 2026 年段落；之後走回大路搭公車到德島市，晚上住 Tokushima Grandvrio Hotel。"}
 };
 var TIMELINE = {
   2026:[
@@ -659,7 +659,7 @@ function selectTemple(n){
     var stayInfo = year===2027 ? STAY_2027[n] : STAY_2026[n];
     if(stayInfo){
       var info=stayInfo, s=STAYS[info.stay]; currentStayKey=info.stay; hideStayBox=!!info.hideStay;
-      if(!info.hideStay && !(s.lat===t.lat && s.lng===t.lng)) places.push(stayPlace(info.stay));
+      if(!info.hideStay && !info.noRouteStay && !(s.lat===t.lat && s.lng===t.lng)) places.push(stayPlace(info.stay));
       setDetail("第 "+(n-1)+" 番 "+prev.tc+" <span class='arrow'>→</span> 第 "+n+" 番 "+t.tc,
         chips, s.name+"（"+s.area+"）", info.date, info.note,
         templePlace(n), {lat:prev.lat,lng:prev.lng});
