@@ -146,13 +146,7 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
         <button id="btn-2026" aria-pressed="false">2026<small>第 1 番 → 第 11 番</small></button>
         <button id="btn-2027" aria-pressed="true">2027<small>第 11 番 → 第 23 番</small></button>
       </div>
-      <div class="music" id="music">
-        <div class="music-row">
-          <button class="play-btn" id="play-btn" aria-label="播放《雪の華》並循環">▶</button>
-          <div>
-            <div class="music-title">《雪の華》中島美嘉</div>
-            <div class="music-sub">按下播放，音樂會在背景循環，陪你走完這段雪路。</div>
-          </div>
+      <iframe id="yt" title="中島美嘉《雪の華》" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0" src="https://www.youtube-nocookie.com/embed/mF5Qq2YheTg?autoplay=1&mute=1&loop=1&playlist=mF5Qq2YheTg&rel=0&enablejsapi=1"></iframe></div>
         </div>
         <iframe id="yt" title="中島美嘉《雪の華》官方音樂影片" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
@@ -694,21 +688,21 @@ $("btn-2026").addEventListener("click",function(){buildYear(2026);});
 $("btn-2027").addEventListener("click",function(){buildYear(2027);});
 buildYear(2027);
 
-/* ---------- music ---------- */
-var playing=false;
-$("play-btn").addEventListener("click",function(){
-  var box=$("music"), frame=$("yt"), btn=$("play-btn");
-  if(!playing){
-    frame.src="https://www.youtube-nocookie.com/embed/mF5Qq2YheTg?autoplay=1&loop=1&playlist=mF5Qq2YheTg&rel=0";
-    box.classList.add("playing"); btn.textContent="❚❚";
-    btn.setAttribute("aria-label","停止播放《雪の華》");
-    playing=true;
-  } else {
-    frame.src=""; box.classList.remove("playing"); btn.textContent="▶";
-    btn.setAttribute("aria-label","播放《雪の華》並循環");
-    playing=false;
+/* ---------- music: autoplay muted, unmute on first interaction ---------- */
+(function(){
+  var frame=$("yt"), done=false;
+  function unmute(){
+    if(done) return; done=true;
+    try{
+      frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"unMute",args:[]}),"*");
+      frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"setVolume",args:[100]}),"*");
+      frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),"*");
+    }catch(e){}
   }
-});
+  ["pointerdown","touchstart","keydown","scroll"].forEach(function(ev){
+    window.addEventListener(ev,unmute,{passive:true});
+  });
+})();
 
 /* ---------- snow ---------- */
 (function(){
