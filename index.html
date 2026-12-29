@@ -167,7 +167,6 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
     <div class="side">
       <section class="card" aria-label="寺廟按鈕">
         <h2 id="temple-heading">2027 年的寺廟</h2>
-        <p class="hint" id="temple-hint">點一座寺廟，看前一座寺走到這裡的路線與當晚住宿。</p>
         <div class="temple-grid" id="temple-grid"></div>
       </section>
 
@@ -181,7 +180,7 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
           <div class="stay-date" id="stay-date"></div>
         </div>
         <p class="detail-note" id="detail-note"></p>
-        <a class="dir-link" id="dir-link" href="#" target="_blank" rel="noopener">在地圖 App 開啟步行路線 ↗</a>
+        <p class="detail-note" id="temple-intro"></p>
       </section>
 
       <section class="card" aria-label="每日行程與住宿">
@@ -457,6 +456,31 @@ var TEMPLES = {
   22:{name:"平等寺",tc:"平等寺",lat:33.851833,lng:134.582778,area:"阿南市"},
   23:{name:"薬王寺",tc:"藥王寺",lat:33.732306,lng:134.527583,area:"美波町・日和佐"}
 };
+var INTROS={
+1:"四國遍路的起點，位於鳴門市。相傳弘法大師在此創建，寺內多寶塔是德島縣指定文化財，遍路者多從這裡發心出發。",
+2:"鳴門市的極樂寺，本尊阿彌陀如來。境內有弘法大師親手雕刻的長命杉，傳說摸了能長壽。",
+3:"板野町的金泉寺，本尊釋迦如來。寺名來自弘法大師掘井湧出金色泉水的傳說，井水至今仍在。",
+4:"板野町的大日寺，本尊大日如來，是四國靈場中少數以大日如來為本尊的寺廟，朱紅色仁王門很醒目。",
+5:"板野町的地藏寺，本尊延命地藏菩薩。境內有五百羅漢像與樹齡約八百年的銀杏，是這一帶的代表景點。",
+6:"上板町的安樂寺，本尊藥師如來。寺內有溫泉「安樂寺溫泉」，宿坊可以泡湯，是遍路者受歡迎的住宿點。",
+7:"阿波市的十樂寺，本尊阿彌陀如來。相傳弘法大師在此修行時獲得十種快樂，寺名由此而來。",
+8:"阿波市的熊谷寺，本尊千手觀音。仁王門是四國靈場中最大的，境內多寶塔與楓葉很有名。",
+9:"阿波市的法輪寺，本尊涅槃釋迦如來。四國靈場中唯一以涅槃佛為本尊，傳說對腳疾有靈驗。",
+10:"阿波市的切幡寺，本尊千手觀音。寺名來自弘法大師與織布少女的傳說，要爬三百三十三階石階才到本堂。",
+11:"吉野川市的藤井寺，本尊藥師如來。從這裡翻越遍路ころがし山路前往燒山寺，是德島段最硬的一段山路。",
+12:"神山町的燒山寺，本尊虛空藏菩薩。海拔約七百公尺的山中古寺，杉木參天、雲霧繚繞，被稱為遍路的難所之一，境內有樹齡數百年的大杉。",
+13:"德島市的大日寺，本尊十一面觀音。位於鮎喰川畔，是一宮神社的別當寺，遍路者常在此休息。",
+14:"德島市的常樂寺，本尊彌勒菩薩。境內有天然流水切割的岩石庭園「流水岩」，地形很有特色。",
+15:"德島市的國分寺，本尊藥師如來。是聖武天皇下令各國建立的國分寺之一，庭園是國家指定名勝。",
+16:"德島市的觀音寺，本尊千手觀音。位於德島市區，交通方便，境內夜泣地藏的傳說很有名。",
+17:"德島市的井戶寺，本尊七佛藥師如來。寺名來自弘法大師掘井救人的傳說，井水據說能治眼疾。",
+18:"小松島市的恩山寺，本尊藥師如來。相傳弘法大師的母親在此出家，寺內有大師母親的遺跡。",
+19:"小松島市的立江寺，本尊延命地藏菩薩。被稱為「阿波的關所」，宿坊設施完善，遍路者常在此過夜。",
+20:"勝浦町的鶴林寺，本尊地藏菩薩。位於山上，相傳有鶴守護地藏像，仁王門與三重塔很有氣勢。",
+21:"阿南市的太龍寺，本尊虛空藏菩薩。位於山頂，可搭纜車上山，境內有弘法大師修行的舍心嶽。",
+22:"阿南市的平等寺，本尊藥師如來。相傳弘法大師在此祈願眾生平等，寺前有遍路者的休憩所。",
+23:"美波町的藥王寺，本尊藥師如來。位於日和佐，厄除祈願很有名，是德島段的最後一座，之後進入高知縣。"
+};
 var STAYS = {
   dochu:{name:"土柱ランド新温泉",area:"阿波市",lat:34.09141,lng:134.20609},
   maruto:{name:"泊まれる本屋 まるとしかく",area:"美馬市脇町",lat:34.07271,lng:134.16144},
@@ -591,13 +615,10 @@ function setDetail(routeHtml, chips, stayName, stayDate, note, dirDest, dirOrigi
   $("stay-name").textContent=stayName;
   $("stay-date").textContent=stayDate;
   $("detail-note").textContent=note;
-  var url=null;
-  url="https://www.google.com/maps/dir/?api=1&destination="+dirDest.lat+","+dirDest.lng+(dirOrigin?("&origin="+dirOrigin.lat+","+dirOrigin.lng):"")+"&travelmode=walking";
-  var link=$("dir-link");
-  if(url){ link.href=url; link.style.display="inline-flex"; } else { link.style.display="none"; }
 }
 function selectTemple(n){
   selectedTemple=n;
+  $("temple-intro").textContent=INTROS[n]||"";
   document.querySelectorAll(".temple-btn").forEach(function(b){
     b.setAttribute("aria-pressed", String(Number(b.dataset.no)===n));
   });
@@ -628,6 +649,7 @@ function selectTemple(n){
   renderMap(places,"assets/map-t"+n+".jpg");
 }
 function selectStay(key, dateText){
+  $("temple-intro").textContent="";
   var s=STAYS[key];
   document.querySelectorAll(".temple-btn").forEach(function(b){b.setAttribute("aria-pressed","false");});
   setDetail("住宿 ・ "+s.name, [s.area, dateText], s.name+"（"+s.area+"）", dateText+"晚",
@@ -643,8 +665,6 @@ function buildYear(y){
   $("btn-2027").setAttribute("aria-pressed",String(y===2027));
   var range = y===2026 ? [1,11] : [12,23];
   $("temple-heading").textContent = y+" 年的寺廟";
-  $("temple-hint").textContent = y===2027
-    ? "第一顆按鈕是第 12 番：點下去，地圖會畫出第 11 番藤井寺走到第 12 番燒山寺的路線與當晚住宿。之後每一番都這樣接下去。"
     : "2026 年從第 1 番走到第 11 番。點一座寺廟，看前一座寺走到這裡的示意路線。";
   var grid=$("temple-grid"); grid.innerHTML="";
   for(var n=range[0]; n<=range[1]; n++){
