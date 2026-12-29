@@ -58,7 +58,7 @@ h1 .thin{color:var(--gold-2)}
 .music iframe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0}
 
 /* ---------- main layout ---------- */
-main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:22px;align-items:start}
+main{display:grid;grid-template-columns:minmax(0,.82fr) minmax(380px,1.18fr);gap:22px;align-items:start}
 .map-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;backdrop-filter:blur(10px);
   position:sticky;top:16px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 #map{height:min(68vh,640px);min-height:420px;border-radius:14px;overflow:hidden;background:#16213c}
@@ -161,7 +161,7 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
         <p class="map-note">紅線是寺廟與住宿之間的示意路線（直線連接），不是實際步道；實際遍路道請依現場路標與遍路地圖行走。</p>
         <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a>
       </div>
-      <p class="map-note" id="map-note">地圖上的線是寺廟與住宿之間的<b>示意路線</b>（直線連接），不是實際步道；實際遍路道請依現場路標與遍路地圖行走。</p>
+      <p class="map-note" id="map-note">地圖上的紅線是依 OpenStreetMap 步行路網計算的實際步行路線；山區遍路道可能與現場路標略有出入，請依現場路標行走。</p>
     </section>
 
     <div class="side">
@@ -174,13 +174,16 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
         <p class="stay-label" id="detail-kicker">這一段路</p>
         <div class="detail-route" id="detail-route"></div>
         <div class="detail-meta" id="detail-meta"></div>
+        <img id="temple-photo" alt="" style="width:100%;border-radius:12px;margin-top:12px;display:none">
+        <p class="detail-note" id="temple-intro"></p>
+        <p style="margin:8px 0 0"><a id="temple-link" href="#" target="_blank" rel="noopener" style="color:var(--gold);display:none">寺廟官網（四國八十八ヶ所靈場會）↗</a></p>
+        <p class="detail-note" id="detail-note"></p>
         <div class="stay-box">
           <p class="stay-label">當晚住宿</p>
           <div class="stay-name" id="stay-name"></div>
           <div class="stay-date" id="stay-date"></div>
+          <p style="margin:8px 0 0"><a id="stay-link" href="#" target="_blank" rel="noopener" style="color:var(--gold);display:none">住宿官網 ↗</a></p>
         </div>
-        <p class="detail-note" id="detail-note"></p>
-        <p class="detail-note" id="temple-intro"></p>
       </section>
 
       <section class="card" aria-label="每日行程與住宿">
@@ -195,7 +198,7 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
     <p class="verse">六人同行，同行二人 ―― 一步一步，總會走到。</p>
     <p>「同行二人」是遍路的說法：無論幾個人走，弘法大師都與你同行。</p>
     <p>2026 年 2 月 4 日至 18 日 ・ 第 1 番至第 11 番　｜　2027 年 1 月 25 日至 2 月 4 日 ・ 第 11 番至第 23 番<br>
-    寺廟座標與住宿位置為公開地圖資料；路線為示意連線，實際步道請依遍路地圖。</p>
+    寺廟座標與住宿位置為公開地圖資料；路線依 OpenStreetMap 步行路網計算，實際步道請依遍路地圖與現場路標。</p>
   </footer>
 </div>
 
@@ -481,6 +484,9 @@ var INTROS={
 22:"阿南市的平等寺，本尊藥師如來。相傳弘法大師在此祈願眾生平等，寺前有遍路者的休憩所。",
 23:"美波町的藥王寺，本尊藥師如來。位於日和佐，厄除祈願很有名，是德島段的最後一座，之後進入高知縣。"
 };
+var PHOTOS={1: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Ryouzenji20210330_1.jpg/960px-Ryouzenji20210330_1.jpg", 2: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Gokurakuzi04.jpg/960px-Gokurakuzi04.jpg", 3: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Konsenji20210330_1.jpg/960px-Konsenji20210330_1.jpg", 4: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Dainichi-ji%2C_Main_Hall_001.jpg/960px-Dainichi-ji%2C_Main_Hall_001.jpg", 5: "https://upload.wikimedia.org/wikipedia/commons/8/8e/Tokushima_Jizoji_Hondo.jpg", 8: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Kumadani-ji%2C_Main_Hall_01.jpg/960px-Kumadani-ji%2C_Main_Hall_01.jpg", 9: "https://upload.wikimedia.org/wikipedia/commons/e/eb/Hourinji_20250107_1b.jpg", 10: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Kirihataji20210330_2.jpg/960px-Kirihataji20210330_2.jpg", 11: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Huziidera12.jpg/960px-Huziidera12.jpg", 12: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Syouzanzi_01a.jpg/960px-Syouzanzi_01a.jpg", 13: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Dainitiji20210330_1.jpg/960px-Dainitiji20210330_1.jpg", 14: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Zyourakuji20210330_1.jpg/960px-Zyourakuji20210330_1.jpg", 15: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Kokubun-ji%2C_Bell_Tower_01.jpg/960px-Kokubun-ji%2C_Bell_Tower_01.jpg", 16: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Kan-on-ji%2C_Main_Hall_01.jpg/960px-Kan-on-ji%2C_Main_Hall_01.jpg", 17: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Idoji20210629_1.jpg/960px-Idoji20210629_1.jpg", 18: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Onzanji_20260425_2.jpg/960px-Onzanji_20260425_2.jpg", 19: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Tatsue-ji%2C_Bishamon-do_01.jpg/960px-Tatsue-ji%2C_Bishamon-do_01.jpg", 21: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Tairyuji_20231014_1a.jpg/960px-Tairyuji_20231014_1a.jpg", 22: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Byoudouji_hondou_20240220_1.jpg/960px-Byoudouji_hondou_20240220_1.jpg", 23: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Yakuo-ji%2C_Bell_Tower_01.jpg/960px-Yakuo-ji%2C_Bell_Tower_01.jpg"};
+var TEMPLE_LINKS={1:"https://88shikokuhenro.jp/01ryozenji/",2:"https://88shikokuhenro.jp/02gokurakuji/",3:"https://88shikokuhenro.jp/03konsenji/",4:"https://88shikokuhenro.jp/04dainichiji/",5:"https://88shikokuhenro.jp/05jizoji/",6:"https://88shikokuhenro.jp/06anrakuji/",7:"https://88shikokuhenro.jp/07jurakuji/",8:"https://88shikokuhenro.jp/08kumataniji/",9:"https://88shikokuhenro.jp/09horinji/",10:"https://88shikokuhenro.jp/10kirihataji/",11:"https://88shikokuhenro.jp/11fujiidera/",12:"https://88shikokuhenro.jp/12shozanji/",13:"https://88shikokuhenro.jp/13dainichiji/",14:"https://88shikokuhenro.jp/14jorakuji/",15:"https://88shikokuhenro.jp/15kokubunji/",16:"https://88shikokuhenro.jp/16kanonji/",17:"https://88shikokuhenro.jp/17idoji/",18:"https://88shikokuhenro.jp/18onzanji/",19:"https://88shikokuhenro.jp/19tatsueji/",20:"https://88shikokuhenro.jp/20kakurinji/",21:"https://88shikokuhenro.jp/21tairyuji/",22:"https://88shikokuhenro.jp/22byodoji/",23:"https://88shikokuhenro.jp/23yakuoji/"};
+var STAY_LINKS={sudachi:"https://www.sudachian.com/",tatsue:"https://www.tatsueji.com/stay",az:"https://www.az-hotel.com/itano/",anraku:"https://88shikokuhenro.jp/06anrakuji/"};
 var STAYS = {
   dochu:{name:"土柱ランド新温泉",area:"阿波市",lat:34.09141,lng:134.20609},
   maruto:{name:"泊まれる本屋 まるとしかく",area:"美馬市脇町",lat:34.07271,lng:134.16144},
@@ -594,7 +600,20 @@ function renderMap(places, fallbackSrc){
     leafletLayer=L.layerGroup().addTo(leafletMap);
     var latlngs=places.map(function(p){return [p.lat,p.lng];});
     if(latlngs.length>1){
-      L.polyline(latlngs,{color:"#a83a24",weight:3.5,dashArray:"6 6"}).addTo(leafletLayer);
+      var straight=L.polyline(latlngs,{color:"#a83a24",weight:3.5,dashArray:"6 6"}).addTo(leafletLayer);
+      var layerRef=leafletLayer;
+      var coordStr=places.map(function(p){return p.lng+","+p.lat;}).join(";");
+      fetch("https://routing.openstreetmap.de/routed-foot/route/v1/driving/"+coordStr+"?overview=full&geometries=geojson")
+        .then(function(r){return r.json();})
+        .then(function(d){
+          if(layerRef!==leafletLayer) return;
+          if(d.routes&&d.routes[0]){
+            straight.remove();
+            var coords=d.routes[0].geometry.coordinates.map(function(c){return [c[1],c[0]];});
+            L.polyline(coords,{color:"#a83a24",weight:4}).addTo(leafletLayer);
+            leafletMap.fitBounds(coords,{padding:[30,30]});
+          }
+        }).catch(function(){});
     }
     places.forEach(function(p,i){
       var text=p.kind==="stay"?"宿":("第"+p.no+"番");
@@ -609,7 +628,9 @@ function renderMap(places, fallbackSrc){
 
 /* ---------- selection ---------- */
 var year=2027, selectedTemple=12;
+var currentStayKey=null;
 function setDetail(routeHtml, chips, stayName, stayDate, note, dirDest, dirOrigin){
+  var sl=$("stay-link"); if(currentStayKey&&STAY_LINKS[currentStayKey]){sl.href=STAY_LINKS[currentStayKey];sl.style.display="inline";}else{sl.style.display="none";}
   $("detail-route").innerHTML=routeHtml;
   $("detail-meta").innerHTML=chips.map(function(c){return '<span class="chip">'+c+"</span>";}).join("");
   $("stay-name").textContent=stayName;
@@ -619,12 +640,14 @@ function setDetail(routeHtml, chips, stayName, stayDate, note, dirDest, dirOrigi
 function selectTemple(n){
   selectedTemple=n;
   $("temple-intro").textContent=INTROS[n]||"";
+  var ph=$("temple-photo"); if(PHOTOS[n]){ph.src=PHOTOS[n];ph.alt=TEMPLES[n].name;ph.style.display="block";}else{ph.style.display="none";}
+  var tl=$("temple-link"); tl.href=TEMPLE_LINKS[n]; tl.style.display="inline";
   document.querySelectorAll(".temple-btn").forEach(function(b){
     b.setAttribute("aria-pressed", String(Number(b.dataset.no)===n));
   });
   var t=TEMPLES[n], places=[], chips=["第 "+n+" 番", t.area];
   if(n===1){
-    var info1=STAY_2026[1], s1=STAYS[info1.stay];
+    var info1=STAY_2026[1], s1=STAYS[info1.stay]; currentStayKey=info1.stay;
     places=[templePlace(1), stayPlace(info1.stay)];
     setDetail("第 1 番 "+t.tc+"<span class='arrow'> ・ 起點</span>", chips.concat(["2026 年 2 月 11 日"]),
       s1.name+"（"+s1.area+"）", info1.date, info1.note,
@@ -632,24 +655,24 @@ function selectTemple(n){
   } else {
     var prev=TEMPLES[n-1];
     places=[templePlace(n-1), templePlace(n)];
-    chips.push("直線約 "+distKm(prev,t).toFixed(1)+" km（示意）");
+    chips.push("直線約 "+distKm(prev,t).toFixed(1)+" km");
     var stayInfo = year===2027 ? STAY_2027[n] : STAY_2026[n];
     if(stayInfo){
-      var info=stayInfo, s=STAYS[info.stay];
+      var info=stayInfo, s=STAYS[info.stay]; currentStayKey=info.stay;
       if(!(s.lat===t.lat && s.lng===t.lng)) places.push(stayPlace(info.stay));
       setDetail("第 "+(n-1)+" 番 "+prev.tc+" <span class='arrow'>→</span> 第 "+n+" 番 "+t.tc,
         chips, s.name+"（"+s.area+"）", info.date, info.note,
         templePlace(n), {lat:prev.lat,lng:prev.lng});
     } else {
-      setDetail("第 "+(n-1)+" 番 "+prev.tc+" <span class='arrow'>→</span> 第 "+n+" 番 "+t.tc,
+      currentStayKey=null; setDetail("第 "+(n-1)+" 番 "+prev.tc+" <span class='arrow'>→</span> 第 "+n+" 番 "+t.tc,
         chips, "見下方每日行程","", "",
         templePlace(n), {lat:prev.lat,lng:prev.lng});
     }
   }
   renderMap(places,"assets/map-t"+n+".jpg");
 }
-function selectStay(key, dateText){
-  $("temple-intro").textContent="";
+function selectStay(key, dateText){ currentStayKey=key;
+  $("temple-intro").textContent=""; $("temple-photo").style.display="none"; $("temple-link").style.display="none";
   var s=STAYS[key];
   document.querySelectorAll(".temple-btn").forEach(function(b){b.setAttribute("aria-pressed","false");});
   setDetail("住宿 ・ "+s.name, [s.area, dateText], s.name+"（"+s.area+"）", dateText+"晚",
