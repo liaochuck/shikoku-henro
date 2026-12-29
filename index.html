@@ -612,6 +612,8 @@ function renderMap(places, fallbackSrc){
             var coords=d.routes[0].geometry.coordinates.map(function(c){return [c[1],c[0]];});
             L.polyline(coords,{color:"#a83a24",weight:4}).addTo(leafletLayer);
             leafletMap.fitBounds(coords,{padding:[30,30]});
+            var wd=document.getElementById("walk-dist");
+            if(wd&&d.routes[0].distance) wd.textContent="步行約 "+(d.routes[0].distance/1000).toFixed(1)+" km";
           }
         }).catch(function(){});
     }
@@ -632,7 +634,7 @@ var currentStayKey=null, hideStayBox=false;
 function setDetail(routeHtml, chips, stayName, stayDate, note, dirDest, dirOrigin){
   document.getElementById("stay-box").style.display=hideStayBox?"none":"block"; var sl=$("stay-link"); if(currentStayKey&&STAY_LINKS[currentStayKey]){sl.href=STAY_LINKS[currentStayKey];sl.style.display="inline";}else{sl.style.display="none";}
   $("detail-route").innerHTML=routeHtml;
-  $("detail-meta").innerHTML=chips.map(function(c){return '<span class="chip">'+c+"</span>";}).join("");
+  $("detail-meta").innerHTML=chips.map(function(c){return '<span class="chip"'+(c.indexOf("步行距離")===0?' id="walk-dist"':"")+'>'+c+"</span>";}).join("");
   $("stay-name").textContent=stayName;
   $("stay-date").textContent=stayDate;
   $("detail-note").textContent=note;
@@ -655,7 +657,7 @@ function selectTemple(n){
   } else {
     var prev=TEMPLES[n-1];
     places=[templePlace(n-1), templePlace(n)];
-    chips.push("直線約 "+distKm(prev,t).toFixed(1)+" km");
+    chips.push("步行距離計算中…");
     var stayInfo = year===2027 ? STAY_2027[n] : STAY_2026[n];
     if(stayInfo){
       var info=stayInfo, s=STAYS[info.stay]; currentStayKey=info.stay; hideStayBox=!!info.hideStay;
