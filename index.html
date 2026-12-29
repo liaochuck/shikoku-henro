@@ -739,7 +739,7 @@ buildYear(2027);
       playerVars:{autoplay:1,mute:1,loop:1,playlist:"QnkqCv0dZTk",start:0,rel:0,playsinline:1},
       events:{
         onReady:function(e){ e.target.mute(); e.target.playVideo(); if(wantSound){e.target.unMute();e.target.setVolume(100);} },
-        onStateChange:function(e){ if(e.data===YT.PlayerState.ENDED){ e.target.seekTo(0); e.target.playVideo(); } }
+        onStateChange:function(e){ if(e.data===YT.PlayerState.ENDED){ e.target.seekTo(0,true); e.target.playVideo(); } }
       }
     });
   };
@@ -747,6 +747,12 @@ buildYear(2027);
     wantSound=true;
     if(player && player.unMute){ player.unMute(); player.setVolume(100); player.playVideo(); }
   }
+  setInterval(function(){
+    if(player&&player.getDuration&&player.getCurrentTime){
+      var d=player.getDuration(),t=player.getCurrentTime();
+      if(d>0&&t>d-2){ player.seekTo(0,true); player.playVideo(); if(wantSound){player.unMute();player.setVolume(100);} }
+    }
+  },1000);
   ["pointerdown","touchstart","keydown"].forEach(function(ev){
     window.addEventListener(ev,unmute,{passive:true});
   });
