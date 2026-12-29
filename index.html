@@ -637,7 +637,8 @@ function renderMap(places, fallbackSrc){
     places.forEach(function(p,i){
       var text=p.kind==="stay"?"宿":("第"+p.no+"番");
       var icon=L.divIcon({className:"",html:'<div class="pin'+(p.kind==="stay"?" pin--stay":"")+(i===places.length-1||p.kind!=="stay"?" pin--on":"")+'">'+text+"</div>",iconSize:null});
-      L.marker([p.lat,p.lng],{icon:icon}).addTo(leafletLayer).bindTooltip(p.label);
+      var dup=places.some(function(q,j){return j!==i&&q.lat===p.lat&&q.lng===p.lng;});
+      L.marker([p.lat+(dup&&p.kind==="stay"?0.0012:0),p.lng+(dup&&p.kind==="stay"?0.0012:0)],{icon:icon}).addTo(leafletLayer).bindTooltip(p.label);
     });
     if(latlngs.length>1) leafletMap.fitBounds(latlngs,{padding:[40,40]});
     else leafletMap.setView(latlngs[0],13);
@@ -687,7 +688,7 @@ function selectTemple(n){
     var stayInfo = year===2027 ? STAY_2027[n] : STAY_2026[n];
     if(stayInfo){
       var info=stayInfo, s=STAYS[info.stay]; currentStayKey=info.stay; hideStayBox=!!info.hideStay;
-      if(!info.hideStay && !info.noRouteStay && !(s.lat===t.lat && s.lng===t.lng)) places.push(stayPlace(info.stay));
+      if(!info.hideStay && !info.noRouteStay) places.push(stayPlace(info.stay));
       carRoute=info.noRouteStay?[{lat:34.051667,lng:134.3485,label:"第11番"},{lat:s.lat,lng:s.lng,label:"宿"}]:null;
       setDetail("第 "+(n-1)+" 番 "+prev.tc+" <span class='arrow'>→</span> 第 "+n+" 番 "+t.tc,
         chips, s.name+"（"+s.area+"）", info.date, info.note,
