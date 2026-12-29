@@ -656,6 +656,7 @@ function selectTemple(n){
     var prev=TEMPLES[n-1];
     places=[templePlace(n-1), templePlace(n)];
     chips.push("步行距離計算中…");
+    var _si=year===2027?STAY_2027[n]:STAY_2026[n]; if(_si&&_si.noRouteStay) chips.push("搭公車約 27 km 到住宿");
     var stayInfo = year===2027 ? STAY_2027[n] : STAY_2026[n];
     if(stayInfo){
       var info=stayInfo, s=STAYS[info.stay]; currentStayKey=info.stay; hideStayBox=!!info.hideStay;
