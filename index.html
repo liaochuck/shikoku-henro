@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>四國遍路｜冬日巡禮 2026–2027</title>
+<meta name="description" content="四國遍路徒步巡禮：2026 年第 1 番至第 11 番，2027 年第 11 番至第 23 番。地圖路線、寺廟與每晚住宿日期。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+<style>
+:root{
+  --ink:#f4efe4; --ink-dim:#cfd6e4; --gold:#e3b45c; --gold-2:#f0cd8a;
+  --verm:#c8452c; --panel:rgba(13,20,38,.78); --panel-2:rgba(18,27,48,.88);
+  --line:rgba(227,180,92,.35); --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Noto Sans TC",system-ui,sans-serif;
+  background:#0a1122 url("img0.jpg") center top/cover fixed no-repeat;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  min-height:100vh;
+}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,12,26,.55) 0%,rgba(7,12,26,.28) 34%,rgba(7,12,26,.72) 78%,rgba(5,9,20,.92) 100%);}
+#snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+.wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 20px 56px}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+a{color:var(--gold-2)}
+
+/* ---------- hero ---------- */
+header{padding:44px 0 26px;display:flex;gap:28px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.hero-text{max-width:680px}
+.kicker{letter-spacing:.42em;font-size:13px;color:var(--gold-2);margin:0 0 10px}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(44px,7vw,78px);line-height:1.08;margin:0;
+  text-shadow:0 4px 30px rgba(0,0,0,.65)}
+h1 .thin{color:var(--gold-2)}
+.lede{margin:16px 0 0;font-size:16.5px;line-height:1.85;color:var(--ink-dim);text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.lede b{color:var(--ink)}
+.hero-side{display:flex;flex-direction:column;gap:14px;align-items:stretch;min-width:min(320px,100%)}
+.year-switch{display:flex;background:rgba(10,16,32,.72);border:1px solid var(--line);border-radius:999px;padding:5px;backdrop-filter:blur(8px)}
+.year-switch button{flex:1;border:0;background:transparent;color:var(--ink-dim);border-radius:999px;
+  font-family:"Noto Serif TC",serif;font-size:19px;font-weight:700;padding:10px 8px;transition:.25s}
+.year-switch button small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:11.5px;font-weight:500;letter-spacing:.08em;margin-top:2px}
+.year-switch button[aria-pressed="true"]{background:linear-gradient(160deg,#a83a24,#7e2a18);color:#fff3df;box-shadow:0 6px 22px rgba(168,58,36,.45)}
+.music{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;backdrop-filter:blur(10px)}
+.music-row{display:flex;align-items:center;gap:12px}
+.play-btn{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);
+  background:radial-gradient(circle at 35% 30%,#f0cd8a,#c98f2e);color:#3a2405;font-size:20px;
+  display:grid;place-items:center;box-shadow:0 6px 20px rgba(227,180,92,.4)}
+.music-title{font-family:"Noto Serif TC",serif;font-weight:700;font-size:16.5px;line-height:1.4}
+.music-sub{font-size:12.5px;color:var(--ink-dim);margin-top:2px;line-height:1.55}
+.music iframe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0}
+
+/* ---------- main layout ---------- */
+main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:22px;align-items:start}
+.map-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;backdrop-filter:blur(10px);
+  position:sticky;top:16px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#map{height:min(68vh,640px);min-height:420px;border-radius:14px;overflow:hidden;background:#16213c}
+#map-fallback{display:none}
+#map-fallback img{width:100%;height:auto;display:block;border-radius:14px}
+.map-note{font-size:12.5px;color:var(--ink-dim);line-height:1.7;margin:11px 4px 2px}
+.pin{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;
+  background:#f7f1de;color:#5b3410;border:2px solid var(--verm);font-weight:700;font-size:13px;
+  box-shadow:0 4px 14px rgba(0,0,0,.4);white-space:nowrap;transform:translateY(4px)}
+.pin--stay{background:#20335c;color:#ffe9bd;border-color:var(--gold)}
+.pin--on{background:var(--verm);color:#fff}
+
+.side{display:flex;flex-direction:column;gap:18px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;backdrop-filter:blur(10px);
+  box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.card h2{font-family:"Noto Serif TC",serif;font-size:20px;margin:0 0 4px}
+.card .hint{font-size:13px;color:var(--ink-dim);margin:0 0 14px;line-height:1.7}
+.temple-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
+.temple-btn{border:1px solid rgba(244,239,228,.22);background:rgba(244,239,228,.06);color:var(--ink);
+  border-radius:13px;padding:9px 6px 8px;text-align:center;transition:.2s;line-height:1.35}
+.temple-btn .no{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--gold-2)}
+.temple-btn .nm{display:block;font-family:"Noto Serif TC",serif;font-weight:700;font-size:16.5px;margin-top:1px}
+.temple-btn:hover{border-color:var(--gold);background:rgba(227,180,92,.13)}
+.temple-btn[aria-pressed="true"]{background:linear-gradient(160deg,#a83a24,#7e2a18);border-color:#e08a6d;color:#fff3df}
+.temple-btn[aria-pressed="true"] .no{color:#ffd9a8}
+
+.detail-route{font-family:"Noto Serif TC",serif;font-size:clamp(21px,3vw,27px);font-weight:900;line-height:1.45;margin:2px 0 6px}
+.detail-route .arrow{color:var(--gold)}
+.detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.chip{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--gold-2);background:rgba(227,180,92,.08)}
+.stay-box{background:var(--panel-2);border:1px solid rgba(227,180,92,.28);border-radius:15px;padding:15px 16px}
+.stay-label{font-size:12px;letter-spacing:.3em;color:var(--gold-2);margin:0 0 6px}
+.stay-name{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:700;line-height:1.45}
+.stay-date{font-size:14px;color:var(--ink-dim);margin-top:3px}
+.detail-note{font-size:14px;line-height:1.85;color:var(--ink-dim);margin:13px 0 0}
+.dir-link{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:10px 16px;border:1px solid var(--gold);
+  border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;background:rgba(227,180,92,.1)}
+.dir-link:hover{background:rgba(227,180,92,.22)}
+
+.timeline{list-style:none;margin:4px 0 0;padding:0}
+.timeline li{position:relative;padding:0 0 16px 26px}
+.timeline li::before{content:"";position:absolute;left:6px;top:20px;bottom:-2px;width:1px;background:linear-gradient(var(--line),transparent)}
+.timeline li:last-child{padding-bottom:2px}
+.timeline li:last-child::before{display:none}
+.timeline .dot{position:absolute;left:0;top:6px;width:13px;height:13px;border-radius:50%;
+  background:#16213c;border:2px solid var(--gold)}
+.timeline button{all:unset;cursor:pointer;display:block;width:100%;padding:2px 0;min-height:36px}
+.timeline button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.tl-date{font-size:12.5px;color:var(--gold-2);letter-spacing:.06em}
+.tl-main{font-size:15.5px;line-height:1.6;margin-top:1px}
+.tl-main b{font-family:"Noto Serif TC",serif}
+.tl-sub{font-size:13px;color:var(--ink-dim);line-height:1.65}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:7px;color:var(--gold-2);vertical-align:2px}
+
+footer{margin-top:34px;text-align:center;color:var(--ink-dim);font-size:13px;line-height:1.9;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);letter-spacing:.18em}
+
+@media (max-width:920px){
+  main{grid-template-columns:1fr}
+  .map-card{position:static;order:-1}
+  #map{height:52vh;min-height:340px}
+  header{padding-top:30px}
+  .hero-side{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #snow{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <div class="hero-text">
+      <p class="kicker">SHIKOKU HENRO ・ 冬の巡礼</p>
+      <h1>四國遍路<br><span class="thin">雪中一步一寺</span></h1>
+      <p class="lede">六個人，兩個冬天，沿著弘法大師的足跡徒步走過德島的山與海。
+      <b>2026 年</b>從第 1 番靈山寺走到第 11 番藤井寺；<b>2027 年</b>再從第 11 番出發，
+      翻過燒山寺的雪嶺，一路走到第 23 番藥王寺。點任一座寺廟，地圖就會畫出那一段路，
+      以及那天晚上落腳的地方。</p>
+    </div>
+    <div class="hero-side">
+      <div class="year-switch" role="group" aria-label="選擇年份">
+        <button id="btn-2026" aria-pressed="false">2026<small>第 1 番 → 第 11 番</small></button>
+        <button id="btn-2027" aria-pressed="true">2027<small>第 11 番 → 第 23 番</small></button>
+      </div>
+      <div class="music" id="music">
+        <div class="music-row">
+          <button class="play-btn" id="play-btn" aria-label="播放《雪の華》並循環">▶</button>
+          <div>
+            <div class="music-title">《雪の華》中島美嘉</div>
+            <div class="music-sub">按下播放，音樂會在背景循環，陪你走完這段雪路。</div>
+          </div>
+        </div>
+        <iframe id="yt" title="中島美嘉《雪の華》官方音樂影片" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="map-card" aria-label="路線地圖">
+      <div id="map"></div>
+      <div id="map-fallback">
+        <img id="fallback-img" src="img1.jpg" alt="德島地區地圖，標示第 1 番、第 11 番、第 12 番與第 23 番的大略位置" width="800" height="600">
+        <p class="map-note">紅線是寺廟與住宿之間的示意路線（直線連接），不是實際步道；實際遍路道請依現場路標與遍路地圖行走。</p>
+        <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a>
+      </div>
+      <p class="map-note" id="map-note">地圖上的線是寺廟與住宿之間的<b>示意路線</b>（直線連接），不是實際步道；實際遍路道請依現場路標與遍路地圖行走。</p>
+    </section>
+
+    <div class="side">
+      <section class="card" aria-label="寺廟按鈕">
+        <h2 id="temple-heading">2027 年的寺廟</h2>
+        <p class="hint" id="temple-hint">點一座寺廟，看前一座寺走到這裡的路線與當晚住宿。</p>
+        <div class="temple-grid" id="temple-grid"></div>
+      </section>
+
+      <section class="card" aria-live="polite">
+        <p class="stay-label" id="detail-kicker">這一段路</p>
+        <div class="detail-route" id="detail-route"></div>
+        <div class="detail-meta" id="detail-meta"></div>
+        <div class="stay-box">
+          <p class="stay-label">當晚住宿</p>
+          <div class="stay-name" id="stay-name"></div>
+          <div class="stay-date" id="stay-date"></div>
+        </div>
+        <p class="detail-note" id="detail-note"></p>
+        <a class="dir-link" id="dir-link" href="#" target="_blank" rel="noopener">在地圖 App 開啟步行路線 ↗</a>
+      </section>
+
+      <section class="card" aria-label="每日行程與住宿">
+        <h2 id="tl-heading">每日行程與住宿</h2>
+        <p class="hint">點任一天，地圖會跳到那天的住宿地點。</p>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p class="verse">六人同行，同行二人 ―― 一步一步，總會走到。</p>
+    <p>「同行二人」是遍路的說法：無論幾個人走，弘法大師都與你同行。</p>
+    <p>2026 年 2 月 4 日至 18 日 ・ 第 1 番至第 11 番　｜　2027 年 1 月 25 日至 2 月 4 日 ・ 第 11 番至第 23 番<br>
+    寺廟座標與住宿位置為公開地圖資料；路線為示意連線，實際步道請依遍路地圖。</p>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+<script>
+var MapHelpers = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // ../scripts/map_helpers.mjs
+  var map_helpers_exports = {};
+  __export(map_helpers_exports, {
+    buildStaticMapUrl: () => buildStaticMapUrl,
+    heatmapOverlay: () => heatmapOverlay,
+    mapsDirectionsUrl: () => mapsDirectionsUrl,
+    mapsSearchUrl: () => mapsSearchUrl,
+    mountChoropleth: () => mountChoropleth,
+    mountMap: () => mountMap,
+    mountPlaceListMap: () => mountPlaceListMap
+  });
+  var STATIC_MAP_BASE = "https://external.xx.fbcdn.net/static_map.php";
+  function buildStaticMapUrl(opts) {
+    const params = new URLSearchParams();
+    params.set("v", "2067");
+    params.set("ccb", "4-4");
+    params.set("center", `${opts.center[0]},${opts.center[1]}`);
+    params.set("zoom", String(opts.zoom));
+    params.set("size", `${opts.width ?? 400}x${opts.height ?? 400}`);
+    if (opts.scale != null) params.set("scale", String(opts.scale));
+    if (opts.format) params.set("format", opts.format);
+    if (opts.theme) params.set("theme", opts.theme);
+    if (opts.language) params.set("language", opts.language);
+    if (opts.region) params.set("region", opts.region);
+    params.set("show_attribution", "1");
+    params.set("_nc_client_caller", "Muse_Artifact");
+    params.set("_nc_client_id", "artifact_static");
+    if (opts.markers?.length) {
+      params.set("markers", opts.markers.map((m) => [
+        ...m.scale && m.scale !== 1 ? [`scale:${m.scale}`] : [],
+        `${m.position[0]},${m.position[1]}`
+      ].join("|")).join("|"));
+    }
+    return `${STATIC_MAP_BASE}?${params.toString()}`;
+  }
+  function placeQuery(place) {
+    const parts = [];
+    const alreadySaid = (haystack, needle) => {
+      const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, "i").test(haystack);
+    };
+    for (const raw of [
+      place.venue || place.label,
+      place.address,
+      place.locality,
+      place.region,
+      place.country
+    ]) {
+      const value = (raw || "").trim();
+      if (!value) continue;
+      if (alreadySaid(parts.join(", "), value)) continue;
+      parts.push(value);
+    }
+    return parts.join(", ");
+  }
+  function placeTarget(place) {
+    const name = (place.venue || place.label || "").trim();
+    const hasLocator = Boolean(
+      place.address && place.address.trim() || place.locality && place.locality.trim()
+    );
+    if (name && hasLocator) return placeQuery(place);
+    if (typeof place.lat === "number" && typeof place.lng === "number") {
+      return `${place.lat},${place.lng}`;
+    }
+    return placeQuery(place);
+  }
+  function isCoordinatePair(value) {
+    return /^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$/.test(value.trim());
+  }
+  function encodeMapsValue(value) {
+    const trimmed = value.trim();
+    if (isCoordinatePair(trimmed)) return trimmed;
+    return encodeURIComponent(trimmed);
+  }
+  function mapsUrl(base, params) {
+    const query = Object.entries(params).filter((entry) => Boolean(entry[1])).map(([key, value]) => `${encodeURIComponent(key)}=${encodeMapsValue(value)}`).join("&");
+    return `${base}?${query}`;
+  }
+  function mapsSearchUrl(place) {
+    const query = placeTarget(place);
+    if (!query) return null;
+    return mapsUrl("https://www.google.com/maps/search/", {
+      api: "1",
+      query
+    });
+  }
+  function mapsDirectionsUrl(destination, options = {}) {
+    const destinationValue = placeTarget(destination);
+    if (!destinationValue) return null;
+    return mapsUrl("https://www.google.com/maps/dir/", {
+      api: "1",
+      destination: destinationValue,
+      origin: options.origin ? `${options.origin.lat},${options.origin.lng}` : void 0,
+      travelmode: options.travelmode
+    });
+  }
+  function mountMap(container, options, onUnavailable) {
+    const { supported } = globalThis.HatchMaps.isMetaMapSupported();
+    if (!supported) {
+      onUnavailable();
+      return null;
+    }
+    return globalThis.HatchMaps.mountMap(container, {
+      ...options,
+      clientId: "artifact_web",
+      onFatalError: onUnavailable
+    });
+  }
+  function mountPlaceListMap(container, options, onUnavailable) {
+    const { rows, selectedClass = "map-selected", ...mapOptions } = options;
+    const highlight = (index, scroll) => {
+      rows.forEach((row, i) => row.classList.toggle(selectedClass, i === index));
+      if (scroll && index !== null) {
+        rows[index].scrollIntoView({ block: "nearest" });
+      }
+    };
+    const map = mountMap(container, {
+      ...mapOptions,
+      marker: (_place, index, selected) => `<div class="pin${selected ? " pin--on" : ""}">${index + 1}</div>`,
+      onSelectPlace: (index) => highlight(index, true)
+    }, onUnavailable);
+    if (map === null) return null;
+    rows.forEach((row, index) => {
+      row.addEventListener("click", () => {
+        map.selectPlace(index);
+        highlight(index, false);
+      });
+    });
+    return map;
+  }
+  function heatmapOverlay(id, data, colorStops, radius = 20) {
+    return {
+      id,
+      data,
+      layers: [{
+        id: `${id}-density`,
+        type: "heatmap",
+        source: id,
+        paint: {
+          "heatmap-radius": radius,
+          "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"], ...colorStops]
+        }
+      }]
+    };
+  }
+  async function mountChoropleth(container, options, onUnavailable) {
+    const {
+      boundaryUrl,
+      rows,
+      featureKey,
+      rowKey,
+      valueKey,
+      colorStops,
+      outlineColor,
+      missingLabel = "no data",
+      tooltip,
+      ...mapOptions
+    } = options;
+    const { supported } = globalThis.HatchMaps.isMetaMapSupported();
+    if (!supported) {
+      onUnavailable();
+      return null;
+    }
+    let geometry;
+    try {
+      const response = await fetch(boundaryUrl);
+      if (!response.ok) throw new Error(`Boundary fetch failed: ${response.status}`);
+      geometry = await response.json();
+    } catch {
+      onUnavailable();
+      return null;
+    }
+    const values = new Map(rows.map((row) => [row[rowKey], row[valueKey]]));
+    for (const feature of geometry.features) {
+      feature.properties.value = values.get(feature.properties[featureKey]) ?? null;
+    }
+    return mountMap(container, {
+      ...mapOptions,
+      baseStyle: "grayscale",
+      tooltip: tooltip ?? ((feature) => `${feature.properties.name}: ${feature.properties.value ?? missingLabel}`),
+      overlays: [{
+        id: "regions",
+        data: geometry,
+        layers: [
+          {
+            id: "regions-fill",
+            type: "fill",
+            source: "regions",
+            filter: ["!=", ["get", "value"], null],
+            paint: {
+              "fill-color": ["interpolate", ["linear"], ["get", "value"], ...colorStops],
+              "fill-opacity": 0.45
+            }
+          },
+          {
+            id: "regions-outline",
+            type: "line",
+            source: "regions",
+            paint: { "line-color": outlineColor, "line-width": 1 }
+          }
+        ]
+      }]
+    }, onUnavailable);
+  }
+  return __toCommonJS(map_helpers_exports);
+})();
+
+</script>
+<script>
+"use strict";
+/* ---------- data ---------- */
+var TEMPLES = {
+  1:{name:"霊山寺",tc:"靈山寺",lat:34.159803,lng:134.502592,area:"鳴門市"},
+  2:{name:"極楽寺",tc:"極樂寺",lat:34.155556,lng:134.490278,area:"鳴門市"},
+  3:{name:"金泉寺",tc:"金泉寺",lat:34.147436,lng:134.468544,area:"板野町"},
+  4:{name:"大日寺",tc:"大日寺",lat:34.151306,lng:134.430889,area:"板野町"},
+  5:{name:"地蔵寺",tc:"地藏寺",lat:34.137222,lng:134.431944,area:"板野町"},
+  6:{name:"安楽寺",tc:"安樂寺",lat:34.118056,lng:134.388389,area:"上板町"},
+  7:{name:"十楽寺",tc:"十樂寺",lat:34.12075,lng:134.377925,area:"阿波市"},
+  8:{name:"熊谷寺",tc:"熊谷寺",lat:34.122778,lng:134.34,area:"阿波市"},
+  9:{name:"法輪寺",tc:"法輪寺",lat:34.104378,lng:134.333814,area:"阿波市"},
+  10:{name:"切幡寺",tc:"切幡寺",lat:34.10775,lng:134.304278,area:"阿波市"},
+  11:{name:"藤井寺",tc:"藤井寺",lat:34.051667,lng:134.3485,area:"吉野川市"},
+  12:{name:"焼山寺",tc:"燒山寺",lat:33.985028,lng:134.31025,area:"神山町"},
+  13:{name:"大日寺",tc:"大日寺",lat:34.038117,lng:134.462683,area:"德島市"},
+  14:{name:"常楽寺",tc:"常樂寺",lat:34.050333,lng:134.475639,area:"德島市"},
+  15:{name:"国分寺",tc:"國分寺",lat:34.055611,lng:134.473611,area:"德島市"},
+  16:{name:"観音寺",tc:"觀音寺",lat:34.068472,lng:134.474344,area:"德島市"},
+  17:{name:"井戸寺",tc:"井戶寺",lat:34.085167,lng:134.485444,area:"德島市"},
+  18:{name:"恩山寺",tc:"恩山寺",lat:33.986,lng:134.57825,area:"小松島市"},
+  19:{name:"立江寺",tc:"立江寺",lat:33.967861,lng:134.605806,area:"小松島市"},
+  20:{name:"鶴林寺",tc:"鶴林寺",lat:33.913861,lng:134.505611,area:"勝浦町"},
+  21:{name:"太龍寺",tc:"太龍寺",lat:33.882528,lng:134.521889,area:"阿南市"},
+  22:{name:"平等寺",tc:"平等寺",lat:33.851833,lng:134.582778,area:"阿南市"},
+  23:{name:"薬王寺",tc:"藥王寺",lat:33.732306,lng:134.527583,area:"美波町・日和佐"}
+};
+var STAYS = {
+  dochu:{name:"土柱ランド新温泉",area:"阿波市",lat:34.09141,lng:134.20609},
+  maruto:{name:"泊まれる本屋 まるとしかく",area:"美馬市脇町",lat:34.07271,lng:134.16144},
+  naruto:{name:"ゲストハウス鳴門おへんろ",area:"鳴門市（第 1 番附近）",lat:34.15749,lng:134.50217},
+  az:{name:"HOTEL AZ 徳島板野店",area:"藍住町",lat:34.13723,lng:134.47419},
+  morimoto:{name:"森本屋 HOTEL MORIMOTOYA",area:"板野一帶",lat:34.13242,lng:134.42647},
+  fav:{name:"fav TAKAMATSU",area:"高松市",lat:34.33938,lng:134.056},
+  anraku:{name:"安楽寺 宿坊",area:"第 6 番安樂寺",lat:34.118056,lng:134.388389},
+  access:{name:"Business Hotel Access Awa",area:"阿波市",lat:34.10272,lng:134.34489},
+  yahata:{name:"八幡旅館",area:"阿波市市場町",lat:34.09268,lng:134.30814},
+  granvirio:{name:"Tokushima Grandvrio Hotel",area:"德島市",lat:34.06589,lng:134.5617},
+  yoshino:{name:"旅館吉野",area:"吉野川市鴨島町",lat:34.05578,lng:134.354},
+  sudachi:{name:"酢橘庵（お宿すだち庵）",area:"神山町鍋岩",lat:33.98703,lng:134.32666},
+  myozai:{name:"名西旅館花",area:"德島市一宮町",lat:34.0383,lng:134.4634},
+  shinto:{name:"新都酒店",area:"德島市",lat:34.05634,lng:134.55438},
+  tatsue:{name:"立江寺 宿坊",area:"第 19 番立江寺",lat:33.967861,lng:134.605806},
+  hotaru:{name:"民宿ほたるの宿",area:"阿南市加茂町",lat:33.88593,lng:134.54412},
+  koku:{name:"いやし亭 心空",area:"那賀町鷲敷",lat:33.86312,lng:134.5012},
+  panda:{name:"民宿パンダ屋",area:"阿南市新野町（平等寺附近）",lat:33.84724,lng:134.57872},
+  shiroi:{name:"Hotel Shiroi Todai",area:"美波町日和佐",lat:33.73717,lng:134.5447}
+};
+/* 2027: temple -> that day's lodging */
+var STAY_2027 = {
+  12:{stay:"sudachi",date:"2027 年 1 月 26 日晚",note:"從藤井寺翻過「遍路ころがし」的山路登上燒山寺，是整段路最硬的一天；下山後在神山町鍋岩的酢橘庵休息。"},
+  13:{stay:"myozai",date:"2027 年 1 月 27 日晚",note:"由燒山寺一路下山往德島市方向，走到第 13 番大日寺，晚上就住在寺旁的名西旅館花。"},
+  14:{stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
+  15:{stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
+  16:{stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
+  17:{stay:"shinto",date:"2027 年 1 月 28 日晚",note:"走完井戶寺後進德島市區，住新都酒店；隔天是休息日。"},
+  18:{stay:"tatsue",date:"2027 年 1 月 30 日晚",note:"休息日後重新上路，參拜恩山寺與立江寺，晚上住立江寺宿坊。"},
+  19:{stay:"tatsue",date:"2027 年 1 月 30 日晚",note:"參拜立江寺後直接住進寺裡的宿坊，聽晚鐘、吃精進料理。"},
+  20:{stay:"hotaru",date:"2027 年 1 月 31 日晚",note:"往鶴林寺方向走到山腳，晚上住阿南市的民宿ほたるの宿，隔天再上山。"},
+  21:{stay:"koku",date:"2027 年 2 月 1 日晚",note:"登上太龍寺後下山，晚上住那賀町鷲敷的いやし亭心空。"},
+  22:{stay:"panda",date:"2027 年 2 月 2 日晚",note:"走到平等寺，晚上住寺附近的民宿パンダ屋。"},
+  23:{stay:"shiroi",date:"2027 年 2 月 3 日晚（預定中）",note:"抵達德島最後一座札所藥王寺，晚上住日和佐的 Hotel Shiroi Todai（預定中）；隔天去海龜博物館後前往高松機場。"}
+};
+var STAY_2026 = {
+  1:{stay:"az",date:"2026 年 2 月 11 日晚",note:"遍路第一天：從第 1 番靈山寺走到第 3 番金泉寺（約 3.7 km），晚上住 HOTEL AZ 徳島板野店。"},
+  2:{stay:"az",date:"2026 年 2 月 11 日晚",note:"遍路第一天：從第 1 番靈山寺走到第 3 番金泉寺（約 3.7 km），晚上住 HOTEL AZ 徳島板野店。"},
+  3:{stay:"az",date:"2026 年 2 月 11 日晚",note:"遍路第一天走到第 3 番金泉寺（全日約 3.7 km），晚上住 HOTEL AZ 徳島板野店。"},
+  4:{stay:"morimoto",date:"2026 年 2 月 12 日晚",note:"從第 3 番走到第 5 番地藏寺，晚上住森本屋 HOTEL MORIMOTOYA。"},
+  5:{stay:"morimoto",date:"2026 年 2 月 12 日晚",note:"走到第 5 番地藏寺，晚上住森本屋 HOTEL MORIMOTOYA。"},
+  6:{stay:"anraku",date:"2026 年 2 月 13 日晚",note:"從第 5 番走到第 6 番安樂寺（約 4.9 km），晚上住溫泉山安樂寺宿坊，含早晚餐。"},
+  7:{stay:"access",date:"2026 年 2 月 14 日晚",note:"從第 6 番走到第 8 番熊谷寺（約 5.2 km），晚上住 Business Hotel Access Awa。"},
+  8:{stay:"access",date:"2026 年 2 月 14 日晚",note:"走到第 8 番熊谷寺（全日約 5.2 km），晚上住 Business Hotel Access Awa。"},
+  9:{stay:"yahata",date:"2026 年 2 月 15 日晚",note:"從第 8 番走到第 10 番切幡寺（約 6.6 km），晚上住八幡旅館。"},
+  10:{stay:"yahata",date:"2026 年 2 月 15 日晚",note:"走到第 10 番切幡寺（全日約 6.6 km），晚上住八幡旅館。"},
+  11:{stay:"granvirio",date:"2026 年 2 月 16 日晚",note:"從第 10 番走到第 11 番藤井寺（約 10 km），完成 2026 年段落，晚上住 Tokushima Grandvrio Hotel。"}
+};
+var TIMELINE = {
+  2026:[
+    {date:"2 月 4 日至 8 日",main:"住 <b>土柱ランド新温泉</b>",sub:"阿波市，先在德島西部泡溫泉、走祖谷一帶",stay:"dochu"},
+    {date:"2 月 8 日至 10 日",main:"住 <b>泊まれる本屋 まるとしかく</b>",sub:"美馬市脇町，可以住的書店",stay:"maruto"},
+    {date:"2 月 10 日",main:"住 <b>ゲストハウス鳴門おへんろ</b>",sub:"鳴門市，第 1 番靈山寺附近，遍路前一晚",stay:"naruto"},
+    {date:"2 月 11 日",main:"第 1 番 → 第 3 番金泉寺（約 3.7 km），住 <b>HOTEL AZ 徳島板野店</b>",sub:"藍住町",stay:"az"},
+    {date:"2 月 12 日",main:"第 3 番 → 第 5 番地藏寺，住 <b>森本屋 HOTEL MORIMOTOYA</b>",sub:"板野一帶",stay:"morimoto"},
+    {date:"2 月 13 日",main:"第 5 番 → 第 6 番安樂寺（約 4.9 km），住 <b>溫泉山安樂寺宿坊</b>",sub:"含早晚餐",stay:"anraku"},
+    {date:"2 月 14 日",main:"第 6 番 → 第 8 番熊谷寺（約 5.2 km），住 <b>Business Hotel Access Awa</b>",sub:"阿波市",stay:"access"},
+    {date:"2 月 15 日",main:"第 8 番 → 第 10 番切幡寺（約 6.6 km），住 <b>八幡旅館</b>",sub:"阿波市市場町",stay:"yahata"},
+    {date:"2 月 16 日",main:"第 10 番 → 第 11 番藤井寺（約 10 km），住 <b>Tokushima Grandvrio Hotel</b>",sub:"德島市，2026 年段落完成",stay:"granvirio"},
+    {date:"2 月 17 日",main:"住 <b>fav TAKAMATSU</b>，部分人先回台灣",sub:"高松市",stay:"fav"},
+    {date:"2 月 18 日",main:"回台灣",sub:"2026 年段落完成：第 1 番 → 第 11 番"}
+  ],
+  2027:[
+    {date:"1 月 25 日",main:"高松機場 → 住 <b>旅館吉野</b>",sub:"吉野川市鴨島町，隔天從第 11 番藤井寺出發",stay:"yoshino"},
+    {date:"1 月 26 日",main:"第 11 番藤井寺 → 第 12 番燒山寺，住 <b>酢橘庵</b>",sub:"神山町鍋岩",stay:"sudachi"},
+    {date:"1 月 27 日",main:"→ 第 13 番大日寺，住 <b>名西旅館花</b>",sub:"德島市一宮町",stay:"myozai"},
+    {date:"1 月 28 日",main:"第 14 番常樂寺 → 15 國分寺 → 16 觀音寺 → 17 井戶寺，住 <b>新都酒店</b>",sub:"德島市",stay:"shinto"},
+    {date:"1 月 29 日",main:"休息日",sub:"住宿未定（德島市一帶）",tag:"休息"},
+    {date:"1 月 30 日",main:"第 18 番恩山寺 → 第 19 番立江寺，住 <b>立江寺宿坊</b>",sub:"小松島市",stay:"tatsue"},
+    {date:"1 月 31 日",main:"→ 第 20 番鶴林寺山腳，住 <b>民宿ほたるの宿</b>",sub:"阿南市加茂町",stay:"hotaru"},
+    {date:"2 月 1 日",main:"→ 第 21 番太龍寺，住 <b>いやし亭心空</b>",sub:"那賀町鷲敷",stay:"koku"},
+    {date:"2 月 2 日",main:"第 22 番平等寺，住 <b>民宿パンダ屋</b>",sub:"阿南市新野町",stay:"panda"},
+    {date:"2 月 3 日",main:"→ 第 23 番藥王寺，住 <b>Hotel Shiroi Todai</b>",sub:"美波町日和佐",stay:"shiroi",tag:"預定中"},
+    {date:"2 月 4 日",main:"日和佐海龜博物館 → 高松機場",sub:"2027 年段落完成：第 11 番 → 第 23 番"}
+  ]
+};
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function distKm(a,b){
+  var R=6371,dLa=(b.lat-a.lat)*Math.PI/180,dLn=(b.lng-a.lng)*Math.PI/180;
+  var s=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLn/2)*Math.sin(dLn/2);
+  return 2*R*Math.asin(Math.sqrt(s));
+}
+function templePlace(n,label){
+  var t=TEMPLES[n];
+  return {label:label||("第"+n+"番 "+t.name),venue:t.name,locality:t.area,region:"徳島県",country:"JP",lat:t.lat,lng:t.lng,kind:"temple",no:n};
+}
+function stayPlace(key){
+  var s=STAYS[key];
+  return {label:"住宿 "+s.name,venue:s.name,locality:s.area,region:"徳島県",country:"JP",lat:s.lat,lng:s.lng,kind:"stay"};
+}
+
+/* ---------- map ---------- */
+var mapHandle=null, mapFailed=false;
+function showFallback(){
+  mapFailed=true;
+  $("map").style.display="none";
+  $("map-fallback").style.display="block";
+  $("map-note").style.display="none";
+}
+function renderMap(places, fallbackSrc){
+  if(fallbackSrc) $("fallback-img").src=fallbackSrc;
+  if(mapFailed) return;
+  if(mapHandle && mapHandle.destroy){ try{mapHandle.destroy();}catch(e){} mapHandle=null; }
+  $("map").innerHTML="";
+  var coords=places.map(function(p){return [p.lng,p.lat];});
+  var overlays = coords.length>1 ? [{
+    id:"route",
+    data:{type:"Feature",geometry:{type:"LineString",coordinates:coords},properties:{}},
+    layers:[
+      {id:"route-glow",type:"line",source:"route",paint:{"line-color":"#c8452c","line-width":9,"line-opacity":0.25,"line-dasharray":[1.6,1.2]}},
+      {id:"route-line",type:"line",source:"route",paint:{"line-color":"#a83a24","line-width":3.5,"line-dasharray":[1.6,1.2]}}
+    ]
+  }] : [];
+  try{
+    mapHandle = MapHelpers.mountMap($("map"),{
+      places:places,
+      baseStyle:"light",
+      overlays:overlays,
+      marker:function(place,index,selected){
+        var text = place.kind==="stay" ? "宿" : ("第"+place.no+"番");
+        return '<div class="pin'+(place.kind==="stay"?" pin--stay":"")+(selected?" pin--on":"")+'">'+text+"</div>";
+      },
+      onSelectPlace:function(){}
+    }, showFallback);
+    if(!mapHandle) showFallback();
+  }catch(e){ showFallback(); }
+}
+
+/* ---------- selection ---------- */
+var year=2027, selectedTemple=12;
+function setDetail(routeHtml, chips, stayName, stayDate, note, dirDest, dirOrigin){
+  $("detail-route").innerHTML=routeHtml;
+  $("detail-meta").innerHTML=chips.map(function(c){return '<span class="chip">'+c+"</span>";}).join("");
+  $("stay-name").textContent=stayName;
+  $("stay-date").textContent=stayDate;
+  $("detail-note").textContent=note;
+  var url=null;
+  try{ url=MapHelpers.mapsDirectionsUrl(dirDest,{origin:dirOrigin,travelmode:"walking"}); }catch(e){}
+  var link=$("dir-link");
+  if(url){ link.href=url; link.style.display="inline-flex"; } else { link.style.display="none"; }
+}
+function selectTemple(n){
+  selectedTemple=n;
+  document.querySelectorAll(".temple-btn").forEach(function(b){
+    b.setAttribute("aria-pressed", String(Number(b.dataset.no)===n));
+  });
+  var t=TEMPLES[n], places=[], chips=["第 "+n+" 番", t.area];
+  if(n===1){
+    var info1=STAY_2026[1], s1=STAYS[info1.stay];
+    places=[templePlace(1), stayPlace(info1.stay)];
+    setDetail("第 1 番 "+t.tc+"<span class='arrow'> ・ 起點</span>", chips.concat(["2026 年 2 月 11 日"]),
+      s1.name+"（"+s1.area+"）", info1.date, info1.note,
+      templePlace(1), null);
+  } else {
+    var prev=TEMPLES[n-1];
+    places=[templePlace(n-1), templePlace(n)];
+    chips.push("直線約 "+distKm(prev,t).toFixed(1)+" km（示意）");
+    var stayInfo = year===2027 ? STAY_2027[n] : STAY_2026[n];
+    if(stayInfo){
+      var info=stayInfo, s=STAYS[info.stay];
+      if(!(s.lat===t.lat && s.lng===t.lng)) places.push(stayPlace(info.stay));
+      setDetail("第 "+(n-1)+" 番 "+prev.tc+" <span class='arrow'>→</span> 第 "+n+" 番 "+t.tc,
+        chips, s.name+"（"+s.area+"）", info.date, info.note,
+        templePlace(n), {lat:prev.lat,lng:prev.lng});
+    } else {
+      setDetail("第 "+(n-1)+" 番 "+prev.tc+" <span class='arrow'>→</span> 第 "+n+" 番 "+t.tc,
+        chips, "見下方每日行程","", "",
+        templePlace(n), {lat:prev.lat,lng:prev.lng});
+    }
+  }
+  renderMap(places,"assets/map-t"+n+".jpg");
+}
+function selectStay(key, dateText){
+  var s=STAYS[key];
+  document.querySelectorAll(".temple-btn").forEach(function(b){b.setAttribute("aria-pressed","false");});
+  setDetail("住宿 ・ "+s.name, [s.area, dateText], s.name+"（"+s.area+"）", dateText+"晚",
+    "這天晚上落腳的地方。地圖上的「宿」標記就是住宿位置（民宿パンダ屋為平等寺附近的約略位置）。",
+    stayPlace(key), null);
+  renderMap([stayPlace(key)],"assets/map-s-"+key+".jpg");
+}
+
+/* ---------- year UI ---------- */
+function buildYear(y){
+  year=y;
+  $("btn-2026").setAttribute("aria-pressed",String(y===2026));
+  $("btn-2027").setAttribute("aria-pressed",String(y===2027));
+  var range = y===2026 ? [1,11] : [12,23];
+  $("temple-heading").textContent = y+" 年的寺廟";
+  $("temple-hint").textContent = y===2027
+    ? "第一顆按鈕是第 12 番：點下去，地圖會畫出第 11 番藤井寺走到第 12 番燒山寺的路線與當晚住宿。之後每一番都這樣接下去。"
+    : "2026 年從第 1 番走到第 11 番。點一座寺廟，看前一座寺走到這裡的示意路線。";
+  var grid=$("temple-grid"); grid.innerHTML="";
+  for(var n=range[0]; n<=range[1]; n++){
+    (function(n){
+      var b=document.createElement("button");
+      b.className="temple-btn"; b.dataset.no=n; b.setAttribute("aria-pressed","false");
+      b.innerHTML='<span class="no">第 '+n+' 番</span><span class="nm">'+TEMPLES[n].tc+"</span>";
+      b.addEventListener("click",function(){selectTemple(n);});
+      grid.appendChild(b);
+    })(n);
+  }
+  $("tl-heading").textContent = y+" 年每日行程與住宿";
+  var tl=$("timeline"); tl.innerHTML="";
+  TIMELINE[y].forEach(function(item){
+    var li=document.createElement("li");
+    var inner='<span class="dot"></span><div class="tl-date">'+y+" 年 "+item.date+
+      (item.tag?'<span class="tag">'+item.tag+"</span>":"")+'</div><div class="tl-main">'+item.main+
+      '</div><div class="tl-sub">'+item.sub+"</div>";
+    if(item.stay){
+      var btn=document.createElement("button");
+      btn.innerHTML=inner;
+      btn.setAttribute("aria-label","在地圖上看 "+item.date+" 的住宿");
+      btn.addEventListener("click",function(){
+        selectStay(item.stay, y+" 年 "+item.date);
+        if(window.innerWidth<=920) $("map").scrollIntoView({behavior:"smooth",block:"start"});
+      });
+      li.appendChild(btn);
+    } else {
+      li.innerHTML=inner;
+    }
+    tl.appendChild(li);
+  });
+  selectTemple(y===2027?12:1);
+}
+$("btn-2026").addEventListener("click",function(){buildYear(2026);});
+$("btn-2027").addEventListener("click",function(){buildYear(2027);});
+buildYear(2027);
+
+/* ---------- music ---------- */
+var playing=false;
+$("play-btn").addEventListener("click",function(){
+  var box=$("music"), frame=$("yt"), btn=$("play-btn");
+  if(!playing){
+    frame.src="https://www.youtube-nocookie.com/embed/mF5Qq2YheTg?autoplay=1&loop=1&playlist=mF5Qq2YheTg&rel=0";
+    box.classList.add("playing"); btn.textContent="❚❚";
+    btn.setAttribute("aria-label","停止播放《雪の華》");
+    playing=true;
+  } else {
+    frame.src=""; box.classList.remove("playing"); btn.textContent="▶";
+    btn.setAttribute("aria-label","播放《雪の華》並循環");
+    playing=false;
+  }
+});
+
+/* ---------- snow ---------- */
+(function(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var c=$("snow"), ctx=c.getContext("2d"), flakes=[], W, H;
+  function resize(){
+    W=c.width=window.innerWidth; H=c.height=window.innerHeight;
+    var count=Math.min(130, Math.floor(W/11));
+    flakes=[];
+    for(var i=0;i<count;i++) flakes.push({
+      x:Math.random()*W, y:Math.random()*H,
+      r:0.8+Math.random()*2.4, s:0.35+Math.random()*0.95,
+      drift:Math.random()*Math.PI*2, ds:0.004+Math.random()*0.012,
+      o:0.35+Math.random()*0.6
+    });
+  }
+  resize(); window.addEventListener("resize",resize);
+  (function tick(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle="#ffffff";
+    flakes.forEach(function(f){
+      f.y+=f.s; f.drift+=f.ds; f.x+=Math.sin(f.drift)*0.45;
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}
+      if(f.x>W+6)f.x=-6; if(f.x<-6)f.x=W+6;
+      ctx.globalAlpha=f.o;
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
+</body>
+</html>
