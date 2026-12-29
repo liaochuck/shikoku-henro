@@ -40,7 +40,7 @@ header{padding:44px 0 26px;display:flex;gap:28px;align-items:flex-end;justify-co
 h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(44px,7vw,78px);line-height:1.08;margin:0;
   text-shadow:0 4px 30px rgba(0,0,0,.65)}
 h1 .thin{color:var(--gold-2)}
-.lede{margin:16px 0 0;font-size:16.5px;line-height:1.85;color:var(--ink-dim);text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.lede{margin:16px 0 0;font-size:18.5px;line-height:1.85;color:var(--ink-dim);text-shadow:0 2px 14px rgba(0,0,0,.8)}
 .lede b{color:var(--ink)}
 .hero-side{display:flex;flex-direction:column;gap:14px;align-items:stretch;min-width:min(320px,100%)}
 .year-switch{display:flex;background:rgba(10,16,32,.72);border:1px solid var(--line);border-radius:999px;padding:5px;backdrop-filter:blur(8px)}
@@ -64,7 +64,7 @@ main{display:grid;grid-template-columns:minmax(0,.82fr) minmax(380px,1.18fr);gap
 #map{height:min(68vh,640px);min-height:420px;border-radius:14px;overflow:hidden;background:#16213c}
 #map-fallback{display:none}
 #map-fallback img{width:100%;height:auto;display:block;border-radius:14px}
-.map-note{font-size:12.5px;color:var(--ink-dim);line-height:1.7;margin:11px 4px 2px}
+.map-note{font-size:14.5px;color:var(--ink-dim);line-height:1.7;margin:11px 4px 2px}
 .pin{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;
   background:#f7f1de;color:#5b3410;border:2px solid var(--verm);font-weight:700;font-size:13px;
   box-shadow:0 4px 14px rgba(0,0,0,.4);white-space:nowrap;transform:translateY(4px)}
@@ -75,12 +75,12 @@ main{display:grid;grid-template-columns:minmax(0,.82fr) minmax(380px,1.18fr);gap
 .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;backdrop-filter:blur(10px);
   box-shadow:0 24px 60px rgba(0,0,0,.4)}
 .card h2{font-family:"Noto Serif TC",serif;font-size:20px;margin:0 0 4px}
-.card .hint{font-size:13px;color:var(--ink-dim);margin:0 0 14px;line-height:1.7}
+.card .hint{font-size:15px;color:var(--ink-dim);margin:0 0 14px;line-height:1.7}
 .temple-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
 .temple-btn{border:1px solid rgba(244,239,228,.22);background:rgba(244,239,228,.06);color:var(--ink);
   border-radius:13px;padding:9px 6px 8px;text-align:center;transition:.2s;line-height:1.35}
 .temple-btn .no{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--gold-2)}
-.temple-btn .nm{display:block;font-family:"Noto Serif TC",serif;font-weight:700;font-size:16.5px;margin-top:1px}
+.temple-btn .nm{display:block;font-family:"Noto Serif TC",serif;font-weight:700;font-size:18.5px;margin-top:1px}
 .temple-btn:hover{border-color:var(--gold);background:rgba(227,180,92,.13)}
 .temple-btn[aria-pressed="true"]{background:linear-gradient(160deg,#a83a24,#7e2a18);border-color:#e08a6d;color:#fff3df}
 .temple-btn[aria-pressed="true"] .no{color:#ffd9a8}
@@ -88,12 +88,12 @@ main{display:grid;grid-template-columns:minmax(0,.82fr) minmax(380px,1.18fr);gap
 .detail-route{font-family:"Noto Serif TC",serif;font-size:clamp(21px,3vw,27px);font-weight:900;line-height:1.45;margin:2px 0 6px}
 .detail-route .arrow{color:var(--gold)}
 .detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
-.chip{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--gold-2);background:rgba(227,180,92,.08)}
+.chip{font-size:14.5px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--gold-2);background:rgba(227,180,92,.08)}
 .stay-box{background:var(--panel-2);border:1px solid rgba(227,180,92,.28);border-radius:15px;padding:15px 16px}
 .stay-label{font-size:12px;letter-spacing:.3em;color:var(--gold-2);margin:0 0 6px}
 .stay-name{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:700;line-height:1.45}
-.stay-date{font-size:14px;color:var(--ink-dim);margin-top:3px}
-.detail-note{font-size:14px;line-height:1.85;color:var(--ink-dim);margin:13px 0 0}
+.stay-date{font-size:16px;color:var(--ink-dim);margin-top:3px}
+.detail-note{font-size:16.5px;line-height:1.85;color:var(--ink-dim);margin:13px 0 0}
 .dir-link{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:10px 16px;border:1px solid var(--gold);
   border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;background:rgba(227,180,92,.1)}
 .dir-link:hover{background:rgba(227,180,92,.22)}
@@ -107,13 +107,13 @@ main{display:grid;grid-template-columns:minmax(0,.82fr) minmax(380px,1.18fr);gap
   background:#16213c;border:2px solid var(--gold)}
 .timeline button{all:unset;cursor:pointer;display:block;width:100%;padding:2px 0;min-height:36px}
 .timeline button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
-.tl-date{font-size:12.5px;color:var(--gold-2);letter-spacing:.06em}
-.tl-main{font-size:15.5px;line-height:1.6;margin-top:1px}
+.tl-date{font-size:14.5px;color:var(--gold-2);letter-spacing:.06em}
+.tl-main{font-size:17.5px;line-height:1.6;margin-top:1px}
 .tl-main b{font-family:"Noto Serif TC",serif}
-.tl-sub{font-size:13px;color:var(--ink-dim);line-height:1.65}
+.tl-sub{font-size:15px;color:var(--ink-dim);line-height:1.65}
 .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:7px;color:var(--gold-2);vertical-align:2px}
 
-footer{margin-top:34px;text-align:center;color:var(--ink-dim);font-size:13px;line-height:1.9;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+footer{margin-top:34px;text-align:center;color:var(--ink-dim);font-size:15px;line-height:1.9;text-shadow:0 2px 12px rgba(0,0,0,.85)}
 footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);letter-spacing:.18em}
 
 @media (max-width:920px){
@@ -484,7 +484,7 @@ var INTROS={
 22:"阿南市的平等寺，本尊藥師如來。相傳弘法大師在此祈願眾生平等，寺前有遍路者的休憩所。",
 23:"美波町的藥王寺，本尊藥師如來。位於日和佐，厄除祈願很有名，是德島段的最後一座，之後進入高知縣。"
 };
-var PHOTOS={1: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Ryouzenji20210330_1.jpg/960px-Ryouzenji20210330_1.jpg", 2: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Gokurakuzi04.jpg/960px-Gokurakuzi04.jpg", 3: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Konsenji20210330_1.jpg/960px-Konsenji20210330_1.jpg", 4: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Dainichi-ji%2C_Main_Hall_001.jpg/960px-Dainichi-ji%2C_Main_Hall_001.jpg", 5: "https://upload.wikimedia.org/wikipedia/commons/8/8e/Tokushima_Jizoji_Hondo.jpg", 8: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Kumadani-ji%2C_Main_Hall_01.jpg/960px-Kumadani-ji%2C_Main_Hall_01.jpg", 9: "https://upload.wikimedia.org/wikipedia/commons/e/eb/Hourinji_20250107_1b.jpg", 10: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Kirihataji20210330_2.jpg/960px-Kirihataji20210330_2.jpg", 11: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Huziidera12.jpg/960px-Huziidera12.jpg", 12: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Syouzanzi_01a.jpg/960px-Syouzanzi_01a.jpg", 13: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Dainitiji20210330_1.jpg/960px-Dainitiji20210330_1.jpg", 14: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Zyourakuji20210330_1.jpg/960px-Zyourakuji20210330_1.jpg", 15: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Kokubun-ji%2C_Bell_Tower_01.jpg/960px-Kokubun-ji%2C_Bell_Tower_01.jpg", 16: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Kan-on-ji%2C_Main_Hall_01.jpg/960px-Kan-on-ji%2C_Main_Hall_01.jpg", 17: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Idoji20210629_1.jpg/960px-Idoji20210629_1.jpg", 18: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Onzanji_20260425_2.jpg/960px-Onzanji_20260425_2.jpg", 19: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Tatsue-ji%2C_Bishamon-do_01.jpg/960px-Tatsue-ji%2C_Bishamon-do_01.jpg", 21: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Tairyuji_20231014_1a.jpg/960px-Tairyuji_20231014_1a.jpg", 22: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Byoudouji_hondou_20240220_1.jpg/960px-Byoudouji_hondou_20240220_1.jpg", 23: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Yakuo-ji%2C_Bell_Tower_01.jpg/960px-Yakuo-ji%2C_Bell_Tower_01.jpg"};
+var PHOTOS={1: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Ryouzenji20210330_1.jpg/960px-Ryouzenji20210330_1.jpg", 2: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Gokurakuzi04.jpg/960px-Gokurakuzi04.jpg", 3: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Konsenji20210330_1.jpg/960px-Konsenji20210330_1.jpg", 4: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Dainichi-ji%2C_Main_Hall_001.jpg/960px-Dainichi-ji%2C_Main_Hall_001.jpg", 5: "https://upload.wikimedia.org/wikipedia/commons/8/8e/Tokushima_Jizoji_Hondo.jpg", 6: "https://commons.wikimedia.org/wiki/Special:FilePath/Onsenzan_Anrakuji_02.JPG?width=960", 7: "https://commons.wikimedia.org/wiki/Special:FilePath/Zyurakuji_honndou_01.jpg?width=960", 8: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Kumadani-ji%2C_Main_Hall_01.jpg/960px-Kumadani-ji%2C_Main_Hall_01.jpg", 9: "https://upload.wikimedia.org/wikipedia/commons/e/eb/Hourinji_20250107_1b.jpg", 10: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Kirihataji20210330_2.jpg/960px-Kirihataji20210330_2.jpg", 11: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Huziidera12.jpg/960px-Huziidera12.jpg", 12: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Syouzanzi_01a.jpg/960px-Syouzanzi_01a.jpg", 13: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Dainitiji20210330_1.jpg/960px-Dainitiji20210330_1.jpg", 14: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Zyourakuji20210330_1.jpg/960px-Zyourakuji20210330_1.jpg", 15: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Kokubun-ji%2C_Bell_Tower_01.jpg/960px-Kokubun-ji%2C_Bell_Tower_01.jpg", 16: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Kan-on-ji%2C_Main_Hall_01.jpg/960px-Kan-on-ji%2C_Main_Hall_01.jpg", 17: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Idoji20210629_1.jpg/960px-Idoji20210629_1.jpg", 18: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Onzanji_20260425_2.jpg/960px-Onzanji_20260425_2.jpg", 19: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Tatsue-ji%2C_Bishamon-do_01.jpg/960px-Tatsue-ji%2C_Bishamon-do_01.jpg", 20: "https://commons.wikimedia.org/wiki/Special:FilePath/Kakurin-ji%2C_Main_Hall_01.jpg?width=960", 21: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Tairyuji_20231014_1a.jpg/960px-Tairyuji_20231014_1a.jpg", 22: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Byoudouji_hondou_20240220_1.jpg/960px-Byoudouji_hondou_20240220_1.jpg", 23: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Yakuo-ji%2C_Bell_Tower_01.jpg/960px-Yakuo-ji%2C_Bell_Tower_01.jpg"};
 var TEMPLE_LINKS={1:"https://88shikokuhenro.jp/01ryozenji/",2:"https://88shikokuhenro.jp/02gokurakuji/",3:"https://88shikokuhenro.jp/03konsenji/",4:"https://88shikokuhenro.jp/04dainichiji/",5:"https://88shikokuhenro.jp/05jizoji/",6:"https://88shikokuhenro.jp/06anrakuji/",7:"https://88shikokuhenro.jp/07jurakuji/",8:"https://88shikokuhenro.jp/08kumataniji/",9:"https://88shikokuhenro.jp/09horinji/",10:"https://88shikokuhenro.jp/10kirihataji/",11:"https://88shikokuhenro.jp/11fujiidera/",12:"https://88shikokuhenro.jp/12shozanji/",13:"https://88shikokuhenro.jp/13dainichiji/",14:"https://88shikokuhenro.jp/14jorakuji/",15:"https://88shikokuhenro.jp/15kokubunji/",16:"https://88shikokuhenro.jp/16kanonji/",17:"https://88shikokuhenro.jp/17idoji/",18:"https://88shikokuhenro.jp/18onzanji/",19:"https://88shikokuhenro.jp/19tatsueji/",20:"https://88shikokuhenro.jp/20kakurinji/",21:"https://88shikokuhenro.jp/21tairyuji/",22:"https://88shikokuhenro.jp/22byodoji/",23:"https://88shikokuhenro.jp/23yakuoji/"};
 var STAY_LINKS={sudachi:"https://www.sudachian.com/",tatsue:"https://www.tatsueji.com/stay",az:"https://www.az-hotel.com/itano/",anraku:"https://88shikokuhenro.jp/06anrakuji/"};
 var STAYS = {
