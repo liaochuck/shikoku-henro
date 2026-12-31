@@ -49,12 +49,12 @@ h1 .thin{color:var(--gold-2)}
 .lede{margin:16px 0 0;font-size:18.5px;line-height:1.85;color:var(--ink-dim);text-shadow:0 2px 14px rgba(0,0,0,.8)}
 .lede b{color:var(--ink)}
 .hero-side{display:flex;flex-direction:column;gap:14px;align-items:stretch;min-width:min(320px,100%)}
-.year-switch{display:flex;background:#0a1020;border:1px solid var(--line);border-radius:999px;padding:5px;backdrop-filter:blur(8px)}
+.year-switch{display:flex;background:#0a1020;border:1px solid var(--line);border-radius:999px;padding:5px;}
 .year-switch button{flex:1;border:0;background:transparent;color:var(--ink-dim);border-radius:999px;
   font-family:"Noto Serif TC",serif;font-size:19px;font-weight:700;padding:10px 8px;transition:.25s}
 .year-switch button small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:11.5px;font-weight:500;letter-spacing:.08em;margin-top:2px}
 .year-switch button[aria-pressed="true"]{background:linear-gradient(160deg,#a83a24,#7e2a18);color:#fff3df;box-shadow:0 6px 22px rgba(168,58,36,.45)}
-.music{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;backdrop-filter:blur(10px)}
+.music{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;}
 .music-row{display:flex;align-items:center;gap:12px}
 .play-btn{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);
   background:radial-gradient(circle at 35% 30%,#f0cd8a,#c98f2e);color:#3a2405;font-size:20px;
@@ -65,7 +65,7 @@ h1 .thin{color:var(--gold-2)}
 
 /* ---------- main layout ---------- */
 main{display:grid;grid-template-columns:minmax(0,.82fr) minmax(380px,1.18fr);gap:22px;align-items:start}
-.map-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;backdrop-filter:blur(10px);
+.map-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;;
   position:sticky;top:16px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 #map{height:min(68vh,640px);min-height:420px;border-radius:14px;overflow:hidden;background:#e8e4d8;opacity:1}
 #map-fallback{display:none}
@@ -78,7 +78,7 @@ main{display:grid;grid-template-columns:minmax(0,.82fr) minmax(380px,1.18fr);gap
 .pin--on{background:var(--verm);color:#fff}
 
 .side{display:flex;flex-direction:column;gap:18px;min-width:0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;backdrop-filter:blur(10px);
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;;
   box-shadow:0 24px 60px rgba(0,0,0,.4)}
 .card h2{font-family:"Noto Serif TC",serif;font-size:20px;margin:0 0 4px}
 .card .hint{font-size:15px;color:var(--ink-dim);margin:0 0 14px;line-height:1.7}
@@ -87,7 +87,7 @@ main{display:grid;grid-template-columns:minmax(0,.82fr) minmax(380px,1.18fr);gap
   border-radius:13px;padding:9px 6px 8px;text-align:center;transition:.2s;line-height:1.35}
 .temple-btn .no{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--gold-2)}
 .temple-btn .nm{display:block;font-family:"Noto Serif TC",serif;font-weight:700;font-size:18.5px;margin-top:1px}
-.temple-btn:hover{border-color:var(--gold);background:rgba(227,180,92,.13)}
+.temple-btn:hover{border-color:var(--gold);background:#2a3550}
 .temple-btn[aria-pressed="true"]{background:linear-gradient(160deg,#a83a24,#7e2a18);border-color:#e08a6d;color:#fff3df}
 .temple-btn[aria-pressed="true"] .no{color:#ffd9a8}
 
@@ -102,7 +102,7 @@ main{display:grid;grid-template-columns:minmax(0,.82fr) minmax(380px,1.18fr);gap
 .detail-note{font-size:16.5px;line-height:1.85;color:var(--ink-dim);margin:13px 0 0}
 .dir-link{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:10px 16px;border:1px solid var(--gold);
   border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;background:#1a2440}
-.dir-link:hover{background:rgba(227,180,92,.22)}
+.dir-link:hover{background:#2a3550}
 
 .timeline{list-style:none;margin:4px 0 0;padding:0}
 .timeline li{position:relative;padding:0 0 16px 26px}
@@ -134,7 +134,7 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
   #snow{display:none}
 }
 
-.buddha-bg{position:fixed;top:0;height:100dvh;width:24vw;min-width:140px;object-fit:cover;object-position:center top;opacity:.14;pointer-events:none;z-index:2;filter:sepia(.25) brightness(1.05);mask-image:linear-gradient(90deg,black 45%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,black 45%,transparent 100%)}
+.buddha-bg{position:fixed;top:0;height:100dvh;width:24vw;min-width:140px;object-fit:cover;object-position:center top;opacity:.14;pointer-events:none;z-index:1;filter:sepia(.25) brightness(1.05);mask-image:linear-gradient(90deg,black 45%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,black 45%,transparent 100%)}
 .buddha-bg.left{left:0}
 .buddha-bg.right{right:0;mask-image:linear-gradient(-90deg,black 45%,transparent 100%);-webkit-mask-image:linear-gradient(-90deg,black 45%,transparent 100%)}
 .buddha-bg.center{left:50%;transform:translateX(-50%);width:36vw;opacity:.12;mask-image:radial-gradient(ellipse,black 35%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse,black 35%,transparent 78%)}
@@ -145,6 +145,18 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
   .buddha-bg{display:block;width:46vw;min-width:0;opacity:.13}
   .buddha-bg.center{width:82vw;opacity:.11}
 }
+
+/* panels fully opaque: buddha only in background gaps */
+.wrap{position:relative;z-index:4}
+.card,.map-card,.hero-text,.music,footer{background-color:#0d1426!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;position:relative}
+.stay-box{background-color:#121b30!important;opacity:1!important}
+.temple-btn{background-color:#16213c!important;opacity:1!important}
+.temple-btn:hover{background-color:#2a3550!important}
+.temple-btn[aria-pressed="true"]{background:#8a3320!important}
+.chip,.dir-link{background-color:#1a2440!important;opacity:1!important}
+.year-switch{background-color:#0a1020!important;opacity:1!important;backdrop-filter:none!important}
+#btn-knowledge,#btn-packing,#photo-prev,#photo-next,#photo-count,#song-menu,#install-tip{background-color:#101830!important;opacity:1!important}
+.buddha-bg{z-index:1!important}
 </style>
 </head>
 <body><img class="snow-bg" alt="" src="img0.jpg">
@@ -169,7 +181,7 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
         <button id="btn-2026" aria-pressed="false">2026<small>第 1 番 → 第 11 番</small></button>
         <button id="btn-2027" aria-pressed="true">2027<small>第 11 番 → 第 23 番</small></button>
       </div>
-      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button id="btn-knowledge" style="flex:1;padding:10px;border-radius:999px;border:1px solid rgba(243,233,210,.4);background:rgba(16,24,48,.65);color:#f3e9d2;cursor:pointer">寺廟小知識</button><button id="btn-packing" style="flex:1;padding:10px;border-radius:999px;border:1px solid rgba(243,233,210,.4);background:rgba(16,24,48,.65);color:#f3e9d2;cursor:pointer">行李清單</button></div><div id="yt" style="position:fixed;left:-9999px;top:0;width:200px;height:113px;pointer-events:none"></div></div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button id="btn-knowledge" style="flex:1;padding:10px;border-radius:999px;border:1px solid rgba(243,233,210,.4);background:#101830;color:#f3e9d2;cursor:pointer">寺廟小知識</button><button id="btn-packing" style="flex:1;padding:10px;border-radius:999px;border:1px solid rgba(243,233,210,.4);background:#101830;color:#f3e9d2;cursor:pointer">行李清單</button></div><div id="yt" style="position:fixed;left:-9999px;top:0;width:200px;height:113px;pointer-events:none"></div></div>
         </div>
         <div id="yt" style="position:fixed;left:-9999px;top:0;width:200px;height:113px;pointer-events:none"></div>
       </div>
@@ -199,9 +211,9 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
         <div class="detail-meta" id="detail-meta"></div>
         <div id="photo-wrap" style="position:relative;margin-top:12px;display:none">
           <img id="temple-photo" alt="" style="width:100%;border-radius:12px;display:block;touch-action:pan-y">
-          <button id="photo-prev" aria-label="上一張" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);background:rgba(16,24,48,.65);color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer">‹</button>
-          <button id="photo-next" aria-label="下一張" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(16,24,48,.65);color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer">›</button>
-          <div id="photo-count" style="position:absolute;right:10px;bottom:8px;background:rgba(16,24,48,.65);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px"></div>
+          <button id="photo-prev" aria-label="上一張" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);background:#101830;color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer">‹</button>
+          <button id="photo-next" aria-label="下一張" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:#101830;color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer">›</button>
+          <div id="photo-count" style="position:absolute;right:10px;bottom:8px;background:#101830;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px"></div>
         </div>
         <p class="stay-label" style="margin-top:12px">寺廟小知識</p><p class="detail-note" id="temple-intro"></p>
         <p style="margin:8px 0 0"><a id="temple-link" href="#" target="_blank" rel="noopener" style="color:var(--gold);display:none">寺廟官網（四國八十八ヶ所靈場會）↗</a></p>
@@ -882,7 +894,7 @@ buildYear(2027);
 })();
 </script>
 <div id="music-ui" style="position:fixed;right:16px;bottom:16px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:8px">
-<div id="song-menu" style="display:none;flex-direction:column;gap:6px;background:rgba(16,24,48,.92);border:1px solid rgba(227,180,92,.7);border-radius:12px;padding:10px">
+<div id="song-menu" style="display:none;flex-direction:column;gap:6px;background:#101830;border:1px solid rgba(227,180,92,.7);border-radius:12px;padding:10px">
 <button class="song-btn" data-vid="QnkqCv0dZTk" style="background:none;border:none;color:#f3e9d2;font-size:14px;cursor:pointer;text-align:left;padding:4px 6px">炭治郎之歌（Akano 版）</button>
 <button class="song-btn" data-vid="tofr-7RwJhM" style="background:none;border:none;color:#f3e9d2;font-size:14px;cursor:pointer;text-align:left;padding:4px 6px">藥師佛心咒（高原佛音療癒）</button>
 <button class="song-btn" data-vid="_nC4BjrQ6os" style="background:none;border:none;color:#f3e9d2;font-size:14px;cursor:pointer;text-align:left;padding:4px 6px">慈經（藏地女聲療癒冥想）</button>
@@ -896,7 +908,7 @@ buildYear(2027);
 <button id="mute-btn" aria-label="音樂靜音" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(227,180,92,.7);background:#101830;color:#e3b45c;font-size:20px;cursor:pointer">♪</button>
 </div></div>
 <button id="install-btn" style="position:fixed;left:14px;bottom:14px;z-index:999;background:#101830;color:#f3e9d2;border:1px solid rgba(243,233,210,.4);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer">⬇ 安裝到桌面</button>
-<div id="install-tip" style="display:none;position:fixed;left:14px;bottom:60px;z-index:999;background:rgba(16,24,48,.95);color:#f3e9d2;border-radius:12px;padding:12px 14px;font-size:14px;max-width:280px;line-height:1.6"></div>
+<div id="install-tip" style="display:none;position:fixed;left:14px;bottom:60px;z-index:999;background:#101830;color:#f3e9d2;border-radius:12px;padding:12px 14px;font-size:14px;max-width:280px;line-height:1.6"></div>
 <script>
 (function(){
   var deferred=null, btn=document.getElementById("install-btn"), tip=document.getElementById("install-tip");
