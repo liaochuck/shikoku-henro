@@ -19,7 +19,7 @@
 <style>
 :root{
   --ink:#f4efe4; --ink-dim:#cfd6e4; --gold:#e3b45c; --gold-2:#f0cd8a;
-  --verm:#c8452c; --panel:rgba(13,20,38,.78); --panel-2:rgba(18,27,48,.88);
+  --verm:#c8452c; --panel:#0d1426; --panel-2:#121b30;
   --line:rgba(227,180,92,.35); --radius:18px;
 }
 *{box-sizing:border-box}
@@ -41,7 +41,7 @@ a{color:var(--gold-2)}
 
 /* ---------- hero ---------- */
 header{padding:44px 0 26px;display:flex;gap:28px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
-.hero-text{max-width:680px}
+.hero-text{max-width:680px;background:#0d1426;border:1px solid var(--line);border-radius:22px;padding:24px 26px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
 .kicker{letter-spacing:.42em;font-size:13px;color:var(--gold-2);margin:0 0 10px}
 h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(44px,7vw,78px);line-height:1.08;margin:0;
   text-shadow:0 4px 30px rgba(0,0,0,.65)}
@@ -49,7 +49,7 @@ h1 .thin{color:var(--gold-2)}
 .lede{margin:16px 0 0;font-size:18.5px;line-height:1.85;color:var(--ink-dim);text-shadow:0 2px 14px rgba(0,0,0,.8)}
 .lede b{color:var(--ink)}
 .hero-side{display:flex;flex-direction:column;gap:14px;align-items:stretch;min-width:min(320px,100%)}
-.year-switch{display:flex;background:rgba(10,16,32,.72);border:1px solid var(--line);border-radius:999px;padding:5px;backdrop-filter:blur(8px)}
+.year-switch{display:flex;background:#0a1020;border:1px solid var(--line);border-radius:999px;padding:5px;backdrop-filter:blur(8px)}
 .year-switch button{flex:1;border:0;background:transparent;color:var(--ink-dim);border-radius:999px;
   font-family:"Noto Serif TC",serif;font-size:19px;font-weight:700;padding:10px 8px;transition:.25s}
 .year-switch button small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:11.5px;font-weight:500;letter-spacing:.08em;margin-top:2px}
@@ -83,7 +83,7 @@ main{display:grid;grid-template-columns:minmax(0,.82fr) minmax(380px,1.18fr);gap
 .card h2{font-family:"Noto Serif TC",serif;font-size:20px;margin:0 0 4px}
 .card .hint{font-size:15px;color:var(--ink-dim);margin:0 0 14px;line-height:1.7}
 .temple-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
-.temple-btn{border:1px solid rgba(244,239,228,.22);background:rgba(244,239,228,.06);color:var(--ink);
+.temple-btn{border:1px solid rgba(244,239,228,.22);background:#16213c;color:var(--ink);
   border-radius:13px;padding:9px 6px 8px;text-align:center;transition:.2s;line-height:1.35}
 .temple-btn .no{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--gold-2)}
 .temple-btn .nm{display:block;font-family:"Noto Serif TC",serif;font-weight:700;font-size:18.5px;margin-top:1px}
@@ -94,14 +94,14 @@ main{display:grid;grid-template-columns:minmax(0,.82fr) minmax(380px,1.18fr);gap
 .detail-route{font-family:"Noto Serif TC",serif;font-size:clamp(21px,3vw,27px);font-weight:900;line-height:1.45;margin:2px 0 6px}
 .detail-route .arrow{color:var(--gold)}
 .detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
-.chip{font-size:14.5px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--gold-2);background:rgba(227,180,92,.08)}
+.chip{font-size:14.5px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--gold-2);background:#1a2440}
 .stay-box{background:var(--panel-2);border:1px solid rgba(227,180,92,.28);border-radius:15px;padding:15px 16px}
 .stay-label{font-size:12px;letter-spacing:.3em;color:var(--gold-2);margin:0 0 6px}
 .stay-name{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:700;line-height:1.45}
 .stay-date{font-size:16px;color:var(--ink-dim);margin-top:3px}
 .detail-note{font-size:16.5px;line-height:1.85;color:var(--ink-dim);margin:13px 0 0}
 .dir-link{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:10px 16px;border:1px solid var(--gold);
-  border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;background:rgba(227,180,92,.1)}
+  border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;background:#1a2440}
 .dir-link:hover{background:rgba(227,180,92,.22)}
 
 .timeline{list-style:none;margin:4px 0 0;padding:0}
@@ -119,7 +119,7 @@ main{display:grid;grid-template-columns:minmax(0,.82fr) minmax(380px,1.18fr);gap
 .tl-sub{font-size:15px;color:var(--ink-dim);line-height:1.65}
 .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:7px;color:var(--gold-2);vertical-align:2px}
 
-footer{margin-top:34px;text-align:center;color:var(--ink-dim);font-size:15px;line-height:1.9;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+footer{background:#0d1426;border:1px solid var(--line);border-radius:22px;padding:20px 24px;margin-top:34px;text-align:center;color:var(--ink-dim);font-size:15px;line-height:1.9;text-shadow:0 2px 12px rgba(0,0,0,.85)}
 footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);letter-spacing:.18em}
 
 @media (max-width:920px){
@@ -141,7 +141,7 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
 @media(max-width:700px){
   body{background-attachment:scroll;background-position:center top}
   body::before{background:linear-gradient(180deg,rgba(7,12,26,.20) 0%,rgba(7,12,26,.05) 34%,rgba(7,12,26,.28) 78%,rgba(5,9,20,.45) 100%)}
-  :root{--panel:rgba(13,20,38,.88);--panel-2:rgba(18,27,48,.92)}
+  :root{--panel:#0d1426;--panel-2:#121b30}
   .buddha-bg{display:block;width:46vw;min-width:0;opacity:.13}
   .buddha-bg.center{width:82vw;opacity:.11}
 }
@@ -892,10 +892,10 @@ buildYear(2027);
 <button class="song-btn" data-vid="k7DPNiC6nfs" style="background:none;border:none;color:#f3e9d2;font-size:14px;cursor:pointer;text-align:left;padding:4px 6px">金剛經梵音療癒音樂</button>
 </div>
 <div style="display:flex;gap:8px">
-<button id="song-btn" aria-label="選歌" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(227,180,92,.7);background:rgba(16,24,48,.85);color:#e3b45c;font-size:18px;cursor:pointer">☰</button>
-<button id="mute-btn" aria-label="音樂靜音" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(227,180,92,.7);background:rgba(16,24,48,.85);color:#e3b45c;font-size:20px;cursor:pointer">♪</button>
+<button id="song-btn" aria-label="選歌" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(227,180,92,.7);background:#101830;color:#e3b45c;font-size:18px;cursor:pointer">☰</button>
+<button id="mute-btn" aria-label="音樂靜音" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(227,180,92,.7);background:#101830;color:#e3b45c;font-size:20px;cursor:pointer">♪</button>
 </div></div>
-<button id="install-btn" style="position:fixed;left:14px;bottom:14px;z-index:999;background:rgba(16,24,48,.85);color:#f3e9d2;border:1px solid rgba(243,233,210,.4);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer">⬇ 安裝到桌面</button>
+<button id="install-btn" style="position:fixed;left:14px;bottom:14px;z-index:999;background:#101830;color:#f3e9d2;border:1px solid rgba(243,233,210,.4);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer">⬇ 安裝到桌面</button>
 <div id="install-tip" style="display:none;position:fixed;left:14px;bottom:60px;z-index:999;background:rgba(16,24,48,.95);color:#f3e9d2;border-radius:12px;padding:12px 14px;font-size:14px;max-width:280px;line-height:1.6"></div>
 <script>
 (function(){
