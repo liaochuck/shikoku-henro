@@ -132,9 +132,19 @@ footer .verse{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--ink);
   html{scroll-behavior:auto}
   #snow{display:none}
 }
+
+.buddha-bg{position:fixed;top:0;height:100vh;width:22vw;min-width:140px;object-fit:cover;opacity:.20;pointer-events:none;z-index:0;filter:sepia(.3) brightness(.9);mask-image:linear-gradient(90deg,black,transparent)}
+.buddha-bg.left{left:0}
+.buddha-bg.right{right:0;mask-image:linear-gradient(-90deg,black,transparent)}
+.buddha-bg.center{left:50%;transform:translateX(-50%);width:34vw;opacity:.10;mask-image:radial-gradient(ellipse,black 30%,transparent 75%)}
+@media(max-width:700px){.buddha-bg{width:38vw;opacity:.12}.buddha-bg.center{width:70vw;opacity:.07}}
 </style>
 </head>
-<body>
+<body><img class="buddha-bg left" alt="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/%E9%87%88%E8%BF%A6%E5%A6%82%E6%9D%A5%E5%83%8F-Shaka_Nyorai_MET_DP231181.jpg/960px-%E9%87%88%E8%BF%A6%E5%A6%82%E6%9D%A5%E5%83%8F-Shaka_Nyorai_MET_DP231181.jpg">
+<img class="buddha-bg right" alt="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/%E8%81%96%E8%A6%B3%E9%9F%B3%E8%8F%A9%E8%96%A9%E7%AB%8B%E5%83%8F-Sh%C5%8D_Kannon_MET_DP251169.jpg/960px-%E8%81%96%E8%A6%B3%E9%9F%B3%E8%8F%A9%E8%96%A9%E7%AB%8B%E5%83%8F-Sh%C5%8D_Kannon_MET_DP251169.jpg">
+<img class="buddha-bg center" alt="" src="https://upload.wikimedia.org/wikipedia/commons/1/18/%E9%98%BF%E5%BC%A5%E9%99%80%E5%A6%82%E6%9D%A5%E5%83%8F-Welcoming_Descent_of_Amida_Buddha_MET_30_72_1_d1.jpg">
+<!-- Buddha images: Shaka Nyorai, Sho Kannon, Amida Nyorai - Metropolitan Museum of Art, CC0 via Wikimedia Commons -->
+
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="wrap">
   <header>
