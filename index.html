@@ -552,7 +552,7 @@ var STAYS = {
 /* 2027: temple -> that day's lodging */
 var STAY_2027 = {
   12:{stay:"sudachi",date:"2027 年 1 月 26 日晚",note:"從藤井寺翻過「遍路ころがし」的山路登上燒山寺，是整段路最硬的一天；下山後在神山町鍋岩的酢橘庵休息。"},
-  13:{startStay:"sudachi",via:[{lat:33.96726,lng:134.35052,label:"神山町市區"}],stay:"myozai",date:"2027 年 1 月 27 日晚",note:"由酢橘庵沿縣道43號下切神山町市區，再走國道438號往德島市方向，接到遍路路線走到第 13 番大日寺，晚上就住在寺旁的名西旅館花。"},
+  13:{startStay:"sudachi",mainRoad:true,via:[{lat:33.96726,lng:134.35052,label:"神山町市區"}],stay:"myozai",date:"2027 年 1 月 27 日晚",note:"由酢橘庵沿縣道43號下切神山町市區，再走國道438號往德島市方向，接到遍路路線走到第 13 番大日寺，晚上就住在寺旁的名西旅館花。"},
   14:{startStay:"myozai",hideStay:true,stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
   15:{hideStay:true,stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
   16:{hideStay:true,stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
@@ -628,7 +628,7 @@ function showFallback(){
   $("map-fallback").style.display="block";
   $("map-note").style.display="none";
 }
-var leafletMap=null, leafletLayer=null, carRoute=null;
+var leafletMap=null, leafletLayer=null, carRoute=null, mainRoad=false;
 function renderMap(places, fallbackSrc){
   try{
     if(!leafletMap){
@@ -642,7 +642,7 @@ function renderMap(places, fallbackSrc){
       var straight=L.polyline(latlngs,{color:"#a83a24",weight:3.5,dashArray:"6 6"}).addTo(leafletLayer);
       var layerRef=leafletLayer;
       var coordStr=places.map(function(p){return p.lng+","+p.lat;}).join(";");
-      fetch("https://routing.openstreetmap.de/routed-foot/route/v1/driving/"+coordStr+"?overview=full&geometries=geojson")
+      fetch("https://routing.openstreetmap.de/"+(mainRoad?"routed-car":"routed-foot")+"/route/v1/driving/"+coordStr+"?overview=full&geometries=geojson")
         .then(function(r){return r.json();})
         .then(function(d){
           if(layerRef!==leafletLayer) return;
@@ -719,14 +719,14 @@ function selectTemple(n){
   });
   var t=TEMPLES[n], places=[], chips=["第 "+n+" 番", t.area];
   if(n===11&&year===2027){
-    var sy=STAYS.yoshino; currentStayKey="yoshino"; hideStayBox=false; carRoute=null;
+    var sy=STAYS.yoshino; currentStayKey="yoshino"; hideStayBox=false; carRoute=null; mainRoad=false;
     places=[stayPlace("yoshino"), templePlace(11)];
     chips.push("步行距離計算中…");
     setDetail("前一晚住宿 <span class='arrow'>→</span> 第 11 番 "+t.tc+"<span class='arrow'> ・ 2027 起點</span>", chips.concat(["2027 年 1 月 26 日出發"]),
       sy.name+"（"+sy.area+"）", "2027 年 1 月 25 日晚（前一晚）", "1 月 25 日抵達高松機場後住旅館吉野，隔天清早到第 11 番藤井寺，翻過燒山寺的山路，晚上住酢橘庵。",
       templePlace(11), null);
   } else if(n===1){
-    var s1=STAYS.naruto; currentStayKey="naruto"; hideStayBox=false; carRoute=null;
+    var s1=STAYS.naruto; currentStayKey="naruto"; hideStayBox=false; carRoute=null; mainRoad=false;
     places=[stayPlace("naruto"), templePlace(1)];
     chips.push("步行距離計算中…");
     setDetail("前一晚住宿 <span class='arrow'>→</span> 第 1 番 "+t.tc+"<span class='arrow'> ・ 起點</span>", chips.concat(["2026 年 2 月 11 日出發"]),
@@ -742,7 +742,7 @@ function selectTemple(n){
     if(stayInfo){
       var info=stayInfo, s=STAYS[info.stay]; currentStayKey=info.stay; hideStayBox=!!info.hideStay;
       if(!info.hideStay && !info.noRouteStay) places.push(stayPlace(info.stay));
-      carRoute=info.noRouteStay?[{lat:34.051667,lng:134.3485,label:"第11番"},{lat:s.lat,lng:s.lng,label:"宿"}]:null;
+      mainRoad=!!info.mainRoad; carRoute=info.noRouteStay?[{lat:34.051667,lng:134.3485,label:"第11番"},{lat:s.lat,lng:s.lng,label:"宿"}]:null;
       setDetail((info.startStay?STAYS[info.startStay].name:"第 "+(n-1)+" 番 "+prev.tc)+" <span class='arrow'>→</span> 第 "+n+" 番 "+t.tc,
         chips, s.name+"（"+s.area+"）", info.date, info.note,
         templePlace(n), {lat:prev.lat,lng:prev.lng});
