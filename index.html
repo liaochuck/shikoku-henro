@@ -552,7 +552,7 @@ var STAYS = {
 /* 2027: temple -> that day's lodging */
 var STAY_2027 = {
   12:{stay:"sudachi",date:"2027 年 1 月 26 日晚",note:"從藤井寺翻過「遍路ころがし」的山路登上燒山寺，是整段路最硬的一天；下山後在神山町鍋岩的酢橘庵休息。"},
-  13:{startStay:"sudachi",stay:"myozai",date:"2027 年 1 月 27 日晚",note:"由燒山寺一路下山往德島市方向，走到第 13 番大日寺，晚上就住在寺旁的名西旅館花。"},
+  13:{startStay:"sudachi",via:[{lat:33.96726,lng:134.35052,label:"神山町市區"}],stay:"myozai",date:"2027 年 1 月 27 日晚",note:"由酢橘庵先下切神山町市區，再沿縣道21號往德島市方向走，接到遍路路線走到第 13 番大日寺，晚上就住在寺旁的名西旅館花。"},
   14:{startStay:"myozai",hideStay:true,stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
   15:{hideStay:true,stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
   16:{hideStay:true,stay:"shinto",date:"2027 年 1 月 28 日晚",note:"這天連走常樂寺、國分寺、觀音寺、井戶寺四座寺，晚上進德島市區住新都酒店。"},
@@ -671,7 +671,7 @@ function renderMap(places, fallbackSrc){
       }
     }
     places.forEach(function(p,i){
-      var text=p.kind==="stay"?"宿":("第"+p.no+"番");
+      var text=p.kind==="stay"?"宿":(p.no?("第"+p.no+"番"):"經");
       var icon=L.divIcon({className:"",html:'<div class="pin'+(p.kind==="stay"?" pin--stay":"")+(i===places.length-1||p.kind!=="stay"?" pin--on":"")+'">'+text+"</div>",iconSize:null});
       var dup=places.some(function(q,j){return j!==i&&q.lat===p.lat&&q.lng===p.lng;});
       L.marker([p.lat+(dup&&p.kind==="stay"?0.0025:0),p.lng+(dup&&p.kind==="stay"?0.0025:0)],{icon:icon}).addTo(leafletLayer).bindTooltip(p.label);
@@ -735,7 +735,7 @@ function selectTemple(n){
   } else {
     var prev=TEMPLES[n-1];
     var _ss=(year===2027?STAY_2027[n]:STAY_2026[n]);
-    places=_ss&&_ss.startStay?[stayPlace(_ss.startStay),templePlace(n)]:[templePlace(n-1), templePlace(n)];
+    places=_ss&&_ss.startStay?[stayPlace(_ss.startStay)].concat(_ss.via||[]).concat([templePlace(n)]):[templePlace(n-1), templePlace(n)];
     chips.push("步行距離計算中…");
     var _si=year===2027?STAY_2027[n]:STAY_2026[n]; if(_si&&_si.noRouteStay) chips.push("搭公車約 27 km 到住宿");
     var stayInfo = year===2027 ? STAY_2027[n] : STAY_2026[n];
